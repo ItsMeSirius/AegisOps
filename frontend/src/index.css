@@ -124,18 +124,15 @@
     opacity: 0;
     transform: translate3d(-190px, -90px, 0) scale(1);
   }
-  12% {
+  18% {
     opacity: 1;
   }
-  56% {
+  74% {
     opacity: 1;
     transform: translate3d(0px, 0px, 0) scale(1);
   }
-  68% {
+  86% {
     transform: translate3d(0px, 2px, 0) scale(0.84);
-  }
-  78% {
-    transform: translate3d(0px, 0px, 0) scale(1);
   }
   100% {
     opacity: 1;
@@ -148,18 +145,15 @@
     opacity: 0;
     transform: translate3d(-210px, -55px, 0) scale(1);
   }
-  12% {
+  18% {
     opacity: 1;
   }
-  58% {
+  74% {
     opacity: 1;
     transform: translate3d(0px, 0px, 0) scale(1);
   }
-  70% {
+  86% {
     transform: translate3d(0px, 2px, 0) scale(0.84);
-  }
-  80% {
-    transform: translate3d(0px, 0px, 0) scale(1);
   }
   100% {
     opacity: 1;
@@ -168,13 +162,13 @@
 }
 
 @keyframes aegis-click-ripple {
-  0%, 62% {
+  0%, 72% {
     opacity: 0;
     transform: translate(-50%, -50%) scale(0.4);
   }
-  68% {
-    opacity: 0.75;
-    transform: translate(-50%, -50%) scale(0.75);
+  82% {
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.8);
   }
   100% {
     opacity: 0;
@@ -205,17 +199,20 @@
 }
 
 .aegis-cursor-a {
-  animation: aegis-cursor-sweep-a 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  animation: aegis-cursor-sweep-a 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
   will-change: transform, opacity;
 }
 
 .aegis-cursor-b {
-  animation: aegis-cursor-sweep-b 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+  animation: aegis-cursor-sweep-b 1.25s cubic-bezier(0.22, 1, 0.36, 1) 1.85s forwards;
   will-change: transform, opacity;
 }
 
 .aegis-ripple {
-  animation: aegis-click-ripple 2.2s ease-out forwards;
+  opacity: 0;
+  animation: aegis-click-ripple 1.25s ease-out 1.85s forwards;
   will-change: transform, opacity;
 }
 

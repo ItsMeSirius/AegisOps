@@ -38,6 +38,7 @@ const GITHUB_PROFILE_URL = "https://github.com/ItsMeSirius";
 const GITHUB_REPO_URL = "https://github.com/ItsMeSirius/AegisOps";
 const LINKEDIN_URL = "https://www.linkedin.com/in/govind-a-s-431463308/";
 const CONTACT_EMAIL = "govindgokulam369@gmail.com";
+const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`;
 const CONTACT_PHONE = "8590950236";
 const CONTACT_NAME = "Govind A S";
 const STANDALONE_LOGIN_URL = "https://aegisops-psi.vercel.app/login";
@@ -525,18 +526,19 @@ export function LandingPage({
     };
   }, []);
 
-  // Choreographed walkthrough timer: click feedback at 1.55s, next chapter at 4.3s
+  // Choreographed walkthrough timer: slide breathes, cursor glides in at 1.85s,
+  // clicks right at 2.88s, and advances seamlessly into the next chapter at 3.4s
   useEffect(() => {
     setFilmClicked(false);
     if (!filmPlaying) return;
 
     const clickTimer = window.setTimeout(() => {
       setFilmClicked(true);
-    }, 1550);
+    }, 2880);
 
     const advanceTimer = window.setTimeout(() => {
       setFilmChapter((prev) => ((prev + 1) % 4) as FilmChapter);
-    }, 4300);
+    }, 3400);
 
     return () => {
       window.clearTimeout(clickTimer);
@@ -1714,7 +1716,7 @@ redact_fields(api_key)  // → "[REDACTED]"`}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {/* Email */}
+              {/* Email — opens Gmail compose directly on desktop & mobile, plus Mail app & Copy */}
               <div className="rounded-2xl border border-black/[0.07] bg-white p-5 flex flex-col justify-between gap-4">
                 <div className="space-y-1.5 min-w-0">
                   <div className="inline-flex items-center gap-2 text-xs text-[#78756F]">
@@ -1722,29 +1724,39 @@ redact_fields(api_key)  // → "[REDACTED]"`}
                     Email
                   </div>
                   <a
-                    href={`mailto:${CONTACT_EMAIL}`}
-                    className="block text-sm font-medium text-[#111111] hover:underline break-all"
+                    href={GMAIL_COMPOSE_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-sm font-medium text-[#111111] hover:underline break-all"
                   >
-                    {CONTACT_EMAIL}
+                    <span>{CONTACT_EMAIL}</span>
                   </a>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => void handleCopyEmail()}
-                  className="inline-flex w-fit items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#F8F7F5] px-3 py-1 text-[11px] font-medium text-[#292524] hover:bg-[#ECEBE8] transition-colors"
-                >
-                  {emailCopied ? (
-                    <>
-                      <Check className="h-3 w-3 text-[#2D6A4F]" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3 w-3" />
-                      Copy email
-                    </>
-                  )}
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopyEmail()}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#F8F7F5] px-3 py-1 text-[11px] font-medium text-[#292524] hover:bg-[#ECEBE8] transition-colors"
+                  >
+                    {emailCopied ? (
+                      <>
+                        <Check className="h-3 w-3 text-[#2D6A4F]" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3 w-3" />
+                        Copy email
+                      </>
+                    )}
+                  </button>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="text-[11px] font-medium text-[#666661] hover:text-[#111111] transition-colors"
+                  >
+                    Mail app
+                  </a>
+                </div>
               </div>
 
               {/* Phone */}
@@ -1767,46 +1779,42 @@ redact_fields(api_key)  // → "[REDACTED]"`}
                 </span>
               </a>
 
-              {/* LinkedIn */}
+              {/* LinkedIn — clean logo/text link without exposing slug */}
               <a
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Open LinkedIn profile"
                 className="group rounded-2xl border border-black/[0.07] bg-white p-5 flex flex-col justify-between gap-4 hover:border-black/20 transition-colors"
               >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="inline-flex items-center gap-2 text-xs text-[#78756F]">
-                    <Linkedin className="h-3.5 w-3.5" />
-                    LinkedIn
-                  </div>
-                  <div className="text-sm font-medium text-[#111111] truncate">
-                    govind-a-s-431463308
-                  </div>
+                <div className="inline-flex items-center gap-2.5 text-[#111111]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F8F7F5] border border-black/[0.06]">
+                    <Linkedin className="h-4 w-4" />
+                  </span>
+                  <span className="text-base font-medium tracking-tight">LinkedIn</span>
                 </div>
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#666661] group-hover:text-[#111111]">
-                  View profile
+                  Connect
                   <ArrowUpRight className="h-3 w-3" />
                 </span>
               </a>
 
-              {/* GitHub Profile */}
+              {/* GitHub — clean logo/text link without exposing username */}
               <a
                 href={GITHUB_PROFILE_URL}
                 target="_blank"
                 rel="noreferrer"
+                aria-label="Open GitHub profile"
                 className="group rounded-2xl border border-black/[0.07] bg-white p-5 flex flex-col justify-between gap-4 hover:border-black/20 transition-colors"
               >
-                <div className="space-y-1.5 min-w-0">
-                  <div className="inline-flex items-center gap-2 text-xs text-[#78756F]">
-                    <GitBranch className="h-3.5 w-3.5" />
-                    GitHub Profile
-                  </div>
-                  <div className="text-sm font-medium text-[#111111] truncate">
-                    @ItsMeSirius
-                  </div>
+                <div className="inline-flex items-center gap-2.5 text-[#111111]">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#F8F7F5] border border-black/[0.06]">
+                    <GitBranch className="h-4 w-4" />
+                  </span>
+                  <span className="text-base font-medium tracking-tight">GitHub</span>
                 </div>
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#666661] group-hover:text-[#111111]">
-                  Visit profile
+                  View profile
                   <ArrowUpRight className="h-3 w-3" />
                 </span>
               </a>
