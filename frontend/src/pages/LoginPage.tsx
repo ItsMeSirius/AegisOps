@@ -26,11 +26,13 @@ import type { TokenResponse, User } from "@/types/api";
 interface LoginPageProps {
   onAuthenticated: (user: User) => void;
   sessionExpiredMessage?: string | null;
+  onBackHome?: () => void;
 }
 
 export function LoginPage({
   onAuthenticated,
   sessionExpiredMessage,
+  onBackHome,
 }: LoginPageProps) {
   const [activeTab, setActiveTab] = useState<"login" | "register">("login");
 
@@ -178,10 +180,21 @@ export function LoginPage({
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-400">
-            Simulated infrastructure adapters are explicitly labeled{" "}
-            <span className="font-mono text-amber-300">[SIMULATED]</span> across
-            diagnostics, remediation, and verification views.
+          <div className="mt-6 pt-4 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
+            <div>
+              Simulated infrastructure adapters are explicitly labeled{" "}
+              <span className="font-mono text-amber-300">[SIMULATED]</span> across
+              diagnostics, remediation, and verification views.
+            </div>
+            {onBackHome && (
+              <button
+                type="button"
+                onClick={onBackHome}
+                className="text-blue-400 hover:text-blue-300 underline underline-offset-2 font-medium"
+              >
+                ← Back to AegisOps overview
+              </button>
+            )}
           </div>
         </div>
 

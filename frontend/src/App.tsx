@@ -17,15 +17,15 @@ import { ApprovalsPage } from "@/pages/ApprovalsPage";
 import { AuditLogsPage } from "@/pages/AuditLogsPage";
 import { ChatPage } from "@/pages/ChatPage";
 import { DashboardPage } from "@/pages/DashboardPage";
+import { LandingPage } from "@/pages/LandingPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { TicketDetailPage } from "@/pages/TicketDetailPage";
 import { TicketsPage } from "@/pages/TicketsPage";
 import type { HealthResponse, User } from "@/types/api";
 
 function getPathname(): string {
-  const path = window.location.pathname || "/dashboard";
-  if (path === "/" || path === "") return "/dashboard";
-  return path;
+  const path = window.location.pathname || "/";
+  return path === "" ? "/" : path;
 }
 
 export function App() {
@@ -161,10 +161,14 @@ export function App() {
   }
 
   if (!user) {
+    if (currentPath === "/" && !sessionExpiredMsg) {
+      return <LandingPage onNavigate={navigate} />;
+    }
     return (
       <LoginPage
         onAuthenticated={handleAuthenticated}
         sessionExpiredMessage={sessionExpiredMsg}
+        onBackHome={() => navigate("/")}
       />
     );
   }
@@ -254,6 +258,10 @@ export function App() {
 
     return renderNotFound();
   };
+
+  if (currentPath === "/") {
+    return <LandingPage onNavigate={navigate} isAuthenticated />;
+  }
 
   return (
     <Layout
