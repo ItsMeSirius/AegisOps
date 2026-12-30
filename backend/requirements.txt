@@ -1,0 +1,32 @@
+# Core Backend & Web Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+python-multipart>=0.0.12
+
+# AI Orchestration & Google Gemini SDK
+google-genai>=1.0.0
+langgraph>=0.2.0
+langchain-core>=0.3.0
+tenacity>=8.2.3,<9.2.0
+
+# Database & Migrations
+sqlalchemy>=2.0.35
+alembic>=1.14.0
+psycopg[binary]>=3.2.0
+aiosqlite>=0.20.0
+
+# Caching / Rate Limiting / Coordination
+redis>=5.2.0
+
+# Security & Auth
+PyJWT>=2.9.0
+bcrypt>=4.2.0
+
+# Logging & Utilities
+structlog>=24.4.0
+httpx>=0.27.0
+python-dotenv>=1.0.0
+psutil>=5.9.0
+anyio>=4.6.0

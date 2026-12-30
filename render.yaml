@@ -1,0 +1,46 @@
+# Render Blueprint — Enterprise Autonomous AI IT Support Backend + Managed PostgreSQL
+# Required secret env vars in Render dashboard: GEMINI_API_KEY, CORS_ORIGINS (Vercel frontend URL).
+
+databases:
+  - name: enterprise-it-db
+    databaseName: enterprise_it_support
+    user: itsm
+    plan: free
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: enterprise-it-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATABASE_URL
+        fromDatabase:
+          name: enterprise-it-db
+          property: connectionString
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "480"
+      - key: CORS_ORIGINS
+        sync: false
+      - key: UPLOAD_DIR
+        value: /tmp/uploads
+      - key: APPROVAL_EXPIRY_MINUTES
+        value: "30"
+      - key: RATE_LIMIT_REQUESTS_PER_MINUTE
+        value: "120"

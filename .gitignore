@@ -1,0 +1,42 @@
+# Secrets & local environment files (NEVER commit these!)
+.env
+.env.local
+backend/.env
+frontend/.env
+frontend/.env.local
+*.pem
+*.key
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local databases & uploaded files
+*.db
+*.sqlite
+*.sqlite3
+uploads/
+backend/uploads/
+
+# Frontend dependencies & build artifacts
+node_modules/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# One-off exported bundle
+enterprise-it-agent-complete.md

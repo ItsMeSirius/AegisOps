@@ -1,0 +1,368 @@
+import React, { useState } from "react";
+import {
+  AlertCircle,
+  Bot,
+  CheckCircle2,
+  KeyRound,
+  Lock,
+  ShieldCheck,
+  UserPlus,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { ApiError, login, register, setStoredSession } from "@/lib/api";
+import { DEV_DEMO_ACCOUNTS } from "@/lib/constants";
+import type { TokenResponse, User } from "@/types/api";
+
+interface LoginPageProps {
+  onAuthenticated: (user: User) => void;
+  sessionExpiredMessage?: string | null;
+}
+
+export function LoginPage({
+  onAuthenticated,
+  sessionExpiredMessage,
+}: LoginPageProps) {
+  const [activeTab, setActiveTab] = useState<"login" | "register">("login");
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [regFullName, setRegFullName] = useState("");
+  const [regEmail, setRegEmail] = useState("");
+  const [regDepartment, setRegDepartment] = useState("Engineering");
+  const [regPassword, setRegPassword] = useState("");
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleAuthSuccess = (res: TokenResponse) => {
+    setStoredSession(res.access_token, res.user);
+    onAuthenticated(res.user);
+  };
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await login({ email: email.trim(), password });
+      handleAuthSuccess(res);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.detail);
+      } else {
+        setError("Unable to reach authentication service. Verify backend is running.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRegisterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await register({
+        full_name: regFullName.trim(),
+        email: regEmail.trim(),
+        department: regDepartment.trim() || "General",
+        password: regPassword,
+      });
+      handleAuthSuccess(res);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.detail);
+      } else {
+        setError("Registration failed. Verify backend connectivity.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoSignIn = async (demoEmail: string, demoPassword: string) => {
+    setActiveTab("login");
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setError(null);
+    setLoading(true);
+    try {
+      const res = await login({ email: demoEmail, password: demoPassword });
+      handleAuthSuccess(res);
+    } catch (err) {
+      if (err instanceof ApiError) {
+        setError(err.detail);
+      } else {
+        setError("Demo login failed. Verify backend is running on port 8000.");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
+        {/* Left Enterprise Context Panel */}
+        <div className="lg:col-span-2 rounded-xl bg-slate-900 text-slate-100 p-6 flex flex-col justify-between shadow-lg">
+          <div className="space-y-5">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white shadow">
+                <Bot className="h-6 w-6" />
+              </div>
+              <div>
+                <h1 className="text-lg font-semibold tracking-tight text-white">
+                  AegisOps ITSM
+                </h1>
+                <p className="text-xs text-slate-400">
+                  Autonomous IT Support &amp; Incident Operations
+                </p>
+              </div>
+            </div>
+
+            <p className="text-sm text-slate-300 leading-relaxed">
+              Enterprise incident triage, policy-gated remediation, and
+              human-in-the-loop approval workflows powered by a 15-stage
+              stateful LangGraph orchestration pipeline.
+            </p>
+
+            <div className="space-y-3 pt-2 text-xs text-slate-300">
+              <div className="flex items-start gap-2.5">
+                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-white">Parameter-Bound Approvals:</strong>{" "}
+                  SHA-256 canonical hashes, single-use nonces, and expiry gates.
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <CheckCircle2 className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-white">Evidence-Grounded Diagnosis:</strong>{" "}
+                  Separates confirmed tool findings from probable causes and assumptions.
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <Lock className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-white">3-Role RBAC Isolation:</strong>{" "}
+                  Scoped access for Employees, IT Support Engineers, and Administrators.
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-4 border-t border-slate-800 text-[11px] text-slate-400">
+            Simulated infrastructure adapters are explicitly labeled{" "}
+            <span className="font-mono text-amber-300">[SIMULATED]</span> across
+            diagnostics, remediation, and verification views.
+          </div>
+        </div>
+
+        {/* Right Auth & Dev Demo Panel */}
+        <div className="lg:col-span-3 space-y-4">
+          <Card className="shadow-md border-slate-200">
+            <CardHeader className="pb-2">
+              <CardTitle className="text-xl">Enterprise Service Portal</CardTitle>
+              <CardDescription>
+                Sign in with your organization credentials or create an Employee account.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {sessionExpiredMessage && (
+                <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+                  <span>{sessionExpiredMessage}</span>
+                </div>
+              )}
+
+              {error && (
+                <div className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                  <span>{error}</span>
+                </div>
+              )}
+
+              <Tabs
+                value={activeTab}
+                onValueChange={(v) => {
+                  setError(null);
+                  setActiveTab(v as "login" | "register");
+                }}
+              >
+                <TabsList className="grid w-full grid-cols-2">
+                  <TabsTrigger value="login">
+                    <KeyRound className="h-3.5 w-3.5" />
+                    Sign In
+                  </TabsTrigger>
+                  <TabsTrigger value="register">
+                    <UserPlus className="h-3.5 w-3.5" />
+                    Register Employee
+                  </TabsTrigger>
+                </TabsList>
+
+                <TabsContent value="login">
+                  <form onSubmit={handleLoginSubmit} className="space-y-3.5">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-slate-700" htmlFor="login-email">
+                        Corporate Email
+                      </label>
+                      <Input
+                        id="login-email"
+                        type="email"
+                        required
+                        autoComplete="email"
+                        placeholder="user@enterprise.local"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-slate-700" htmlFor="login-password">
+                        Password
+                      </label>
+                      <Input
+                        id="login-password"
+                        type="password"
+                        required
+                        autoComplete="current-password"
+                        placeholder="Enter your password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                      />
+                    </div>
+
+                    <Button type="submit" className="w-full" disabled={loading}>
+                      {loading ? "Signing in..." : "Sign In to ITSM Portal"}
+                    </Button>
+                  </form>
+                </TabsContent>
+
+                <TabsContent value="register">
+                  <form onSubmit={handleRegisterSubmit} className="space-y-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-medium text-slate-700" htmlFor="reg-name">
+                          Full Name
+                        </label>
+                        <Input
+                          id="reg-name"
+                          required
+                          placeholder="Taylor Brooks"
+                          value={regFullName}
+                          onChange={(e) => setRegFullName(e.target.value)}
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-medium text-slate-700" htmlFor="reg-dept">
+                          Department
+                        </label>
+                        <Input
+                          id="reg-dept"
+                          placeholder="Product Engineering"
+                          value={regDepartment}
+                          onChange={(e) => setRegDepartment(e.target.value)}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-slate-700" htmlFor="reg-email">
+                        Email Address
+                      </label>
+                      <Input
+                        id="reg-email"
+                        type="email"
+                        required
+                        placeholder="taylor.brooks@enterprise.local"
+                        value={regEmail}
+                        onChange={(e) => setRegEmail(e.target.value)}
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-slate-700" htmlFor="reg-password">
+                        Password
+                      </label>
+                      <Input
+                        id="reg-password"
+                        type="password"
+                        required
+                        minLength={8}
+                        placeholder="Minimum 8 characters"
+                        value={regPassword}
+                        onChange={(e) => setRegPassword(e.target.value)}
+                      />
+                    </div>
+
+                    <p className="text-[11px] text-slate-500">
+                      Self-registered accounts are always provisioned with the{" "}
+                      <span className="font-semibold text-slate-700">Employee</span>{" "}
+                      role; elevated roles must be granted by an Administrator.
+                    </p>
+
+                    <Button type="submit" className="w-full" disabled={loading}>
+                      {loading ? "Creating account..." : "Create Employee Account"}
+                    </Button>
+                  </form>
+                </TabsContent>
+              </Tabs>
+            </CardContent>
+          </Card>
+
+          {/* Dev Demo Accounts */}
+          <Card className="border-slate-200 bg-white">
+            <CardHeader className="pb-2 pt-4">
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="text-sm font-semibold text-slate-800">
+                  Dev Demo Accounts
+                </CardTitle>
+                <Badge variant="warning">Local Development RBAC Testing</Badge>
+              </div>
+              <CardDescription>
+                One-click sign-in to inspect Employee, IT Engineer, and Administrator RBAC scopes.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              {DEV_DEMO_ACCOUNTS.map((acct) => (
+                <button
+                  key={acct.role}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => handleDemoSignIn(acct.email, acct.password)}
+                  className="rounded-md border border-slate-200 bg-slate-50 p-3 text-left transition-colors hover:border-blue-400 hover:bg-blue-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50"
+                >
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-xs font-semibold text-slate-900">
+                      {acct.label}
+                    </span>
+                    <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                      Demo
+                    </Badge>
+                  </div>
+                  <div className="mt-1 font-mono text-[11px] text-slate-600 truncate">
+                    {acct.email}
+                  </div>
+                  <div className="mt-1 text-[11px] text-slate-500 leading-snug">
+                    {acct.description}
+                  </div>
+                </button>
+              ))}
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+}
