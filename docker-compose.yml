@@ -48,7 +48,7 @@ services:
       DEBUG: ${DEBUG:-false}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-helium}
       GEMINI_TIMEOUT_SECONDS: ${GEMINI_TIMEOUT_SECONDS:-45.0}
       GEMINI_MAX_RETRIES: ${GEMINI_MAX_RETRIES:-2}
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-itsm}:${POSTGRES_PASSWORD:-itsm_dev_password}@postgres:5432/${POSTGRES_DB:-enterprise_it_support}

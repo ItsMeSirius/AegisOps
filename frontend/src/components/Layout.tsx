@@ -111,6 +111,21 @@ export function Layout({
     !healthError &&
     health !== null &&
     ["ok", "healthy"].includes((health.status || "").toLowerCase());
+  const isRedisUp = !health || health.redis === "ok";
+  const isAiConfigured = !health || health.gemini_configured;
+  const isFullyHealthy = isHealthy && isRedisUp && isAiConfigured;
+  const healthLabel = !isHealthy
+    ? "API Degraded"
+    : !isAiConfigured
+      ? "Fallback AI Mode"
+      : !isRedisUp
+        ? "Healthy (No Redis)"
+        : "System Healthy";
+  const healthDotColor = !isHealthy
+    ? "bg-red-500"
+    : isFullyHealthy
+      ? "bg-emerald-500"
+      : "bg-amber-500";
 
   const handleNavClick = (path: string) => {
     setMobileMenuOpen(false);
@@ -251,20 +266,18 @@ export function Layout({
               className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700"
               title={
                 health
-                  ? `API: ${health.status} | DB: ${health.database ?? "ok"} | Gemini: ${health.gemini_configured ? "configured" : "fallback mode"}`
+                  ? `API: ${health.status} | DB: ${health.database ?? "ok"} | Redis: ${health.redis ?? "unknown"} | Gemini: ${health.gemini_configured ? "configured" : "fallback mode"}`
                   : "Checking backend health"
               }
             >
               <span
                 className={cn(
                   "h-2 w-2 rounded-full",
-                  isHealthy ? "bg-emerald-500" : "bg-red-500"
+                  healthDotColor
                 )}
               />
               <Activity className="h-3.5 w-3.5 text-slate-500" />
-              <span className="font-medium">
-                {isHealthy ? "System Healthy" : "API Degraded"}
-              </span>
+              <span className="font-medium">{healthLabel}</span>
             </div>
 
             {/* Pending Approvals Alert Pill */}
@@ -283,16 +296,6 @@ export function Layout({
             )}
 
             <RoleBadge role={user.role} />
-
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={onLogout}
-              className="hidden md:inline-flex text-slate-600"
-            >
-              <LogOut className="h-4 w-4" />
-              <span className="hidden xl:inline">Sign Out</span>
-            </Button>
           </div>
         </header>
 

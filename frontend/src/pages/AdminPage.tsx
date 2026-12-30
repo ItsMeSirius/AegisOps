@@ -461,7 +461,13 @@ export function AdminPage({ user }: AdminPageProps) {
                           onChange={(e) => setAutoRemediate(e.target.checked)}
                           className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
                         />
-                        Auto-remediate Category 1 low-risk tools (`auto_remediate_low_risk`)
+                        <span>
+                          Auto-remediate Category 1 low-risk tools (
+                          <code className="rounded bg-slate-100 px-1 py-0.5 font-mono text-xs text-slate-800">
+                            auto_remediate_low_risk
+                          </code>
+                          )
+                        </span>
                       </label>
                       <label className="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
                         <input

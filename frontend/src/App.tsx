@@ -171,7 +171,45 @@ export function App() {
 
   const staff = isStaffRole(user.role);
 
+  const renderForbidden = () => (
+    <div className="mx-auto max-w-lg py-16 text-center space-y-3">
+      <div className="text-4xl font-bold text-slate-300">403</div>
+      <h2 className="text-xl font-semibold text-slate-900">Access Restricted</h2>
+      <p className="text-sm text-slate-500">
+        Your current role (<span className="font-mono">{user.role}</span>) does not have permission to view this page.
+      </p>
+      <button
+        type="button"
+        onClick={() => navigate("/dashboard")}
+        className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+      >
+        Return to Dashboard
+      </button>
+    </div>
+  );
+
+  const renderNotFound = () => (
+    <div className="mx-auto max-w-lg py-16 text-center space-y-3">
+      <div className="text-4xl font-bold text-slate-300">404</div>
+      <h2 className="text-xl font-semibold text-slate-900">Page Not Found</h2>
+      <p className="text-sm text-slate-500">
+        No view matches <span className="font-mono">{currentPath}</span>.
+      </p>
+      <button
+        type="button"
+        onClick={() => navigate("/dashboard")}
+        className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+      >
+        Return to Dashboard
+      </button>
+    </div>
+  );
+
   const renderRoute = () => {
+    if (currentPath === "/" || currentPath === "/dashboard" || currentPath === "/login") {
+      return <DashboardPage user={user} onNavigate={navigate} />;
+    }
+
     if (currentPath.startsWith("/tickets/")) {
       const id = decodeURIComponent(currentPath.slice("/tickets/".length).split("/")[0]);
       if (id) {
@@ -179,13 +217,13 @@ export function App() {
       }
     }
 
-    if (currentPath.startsWith("/tickets")) {
+    if (currentPath === "/tickets") {
       return <TicketsPage onNavigate={navigate} />;
     }
 
     if (currentPath.startsWith("/approvals")) {
       if (!staff) {
-        return <DashboardPage user={user} onNavigate={navigate} />;
+        return renderForbidden();
       }
       return (
         <ApprovalsPage
@@ -198,7 +236,7 @@ export function App() {
 
     if (currentPath.startsWith("/audit")) {
       if (!staff) {
-        return <DashboardPage user={user} onNavigate={navigate} />;
+        return renderForbidden();
       }
       return <AuditLogsPage />;
     }
@@ -209,12 +247,12 @@ export function App() {
 
     if (currentPath.startsWith("/admin")) {
       if (!staff) {
-        return <DashboardPage user={user} onNavigate={navigate} />;
+        return renderForbidden();
       }
       return <AdminPage user={user} />;
     }
 
-    return <DashboardPage user={user} onNavigate={navigate} />;
+    return renderNotFound();
   };
 
   return (

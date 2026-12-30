@@ -39,11 +39,23 @@ export function LoginPage({
 
   const [regFullName, setRegFullName] = useState("");
   const [regEmail, setRegEmail] = useState("");
-  const [regDepartment, setRegDepartment] = useState("Engineering");
+  const [regDepartment, setRegDepartment] = useState("");
   const [regPassword, setRegPassword] = useState("");
 
   const [loading, setLoading] = useState(false);
+  const [coldStartHint, setColdStartHint] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const runWithColdStartTimer = async (fn: () => Promise<void>) => {
+    setColdStartHint(false);
+    const timer = window.setTimeout(() => setColdStartHint(true), 4000);
+    try {
+      await fn();
+    } finally {
+      window.clearTimeout(timer);
+      setColdStartHint(false);
+    }
+  };
 
   const handleAuthSuccess = (res: TokenResponse) => {
     setStoredSession(res.access_token, res.user);
@@ -55,8 +67,10 @@ export function LoginPage({
     setError(null);
     setLoading(true);
     try {
-      const res = await login({ email: email.trim(), password });
-      handleAuthSuccess(res);
+      await runWithColdStartTimer(async () => {
+        const res = await login({ email: email.trim(), password });
+        handleAuthSuccess(res);
+      });
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.detail);
@@ -98,8 +112,10 @@ export function LoginPage({
     setError(null);
     setLoading(true);
     try {
-      const res = await login({ email: demoEmail, password: demoPassword });
-      handleAuthSuccess(res);
+      await runWithColdStartTimer(async () => {
+        const res = await login({ email: demoEmail, password: demoPassword });
+        handleAuthSuccess(res);
+      });
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.detail);
@@ -183,6 +199,15 @@ export function LoginPage({
                 <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
                   <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
                   <span>{sessionExpiredMessage}</span>
+                </div>
+              )}
+
+              {coldStartHint && loading && (
+                <div className="flex items-start gap-2 rounded-md border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
+                  <span>
+                    Waking up cloud backend server — the first request after inactivity can take ~30–60 seconds on free-tier hosting.
+                  </span>
                 </div>
               )}
 
@@ -321,14 +346,14 @@ export function LoginPage({
             </CardContent>
           </Card>
 
-          {/* Dev Demo Accounts */}
+          {/* Interactive Demo Accounts */}
           <Card className="border-slate-200 bg-white">
             <CardHeader className="pb-2 pt-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <CardTitle className="text-sm font-semibold text-slate-800">
-                  Dev Demo Accounts
+                  Interactive Demo Accounts
                 </CardTitle>
-                <Badge variant="warning">Local Development RBAC Testing</Badge>
+                <Badge variant="info">Role-Based Access Demo</Badge>
               </div>
               <CardDescription>
                 One-click sign-in to inspect Employee, IT Engineer, and Administrator RBAC scopes.
@@ -351,7 +376,7 @@ export function LoginPage({
                       Demo
                     </Badge>
                   </div>
-                  <div className="mt-1 font-mono text-[11px] text-slate-600 truncate">
+                  <div className="mt-1 font-mono text-[10px] text-slate-600 break-all">
                     {acct.email}
                   </div>
                   <div className="mt-1 text-[11px] text-slate-500 leading-snug">

@@ -10,10 +10,12 @@ from app.api.deps import get_client_ip, rate_limit_dependency, require_roles
 from app.api.serializers import serialize_approval, serialize_tool_execution
 from app.agent.workflow import TicketSupportWorkflow
 from app.core.security import RoleName
+from app.db.base import utc_now
 from app.db.models import (
     AgentWorkflowState,
     ApprovalDecision,
     ApprovalRequest,
+    RemediationProposal,
     Ticket,
     ToolExecution,
     User,
@@ -56,6 +58,26 @@ def _load_approval_full(db: Session, approval_id: str) -> ApprovalRequest | None
     )
 
 
+def _expire_stale_pending_approvals(db: Session) -> None:
+    """Transition any past-TTL pending approvals to 'expired' for consistent listing & KPIs."""
+    now = utc_now()
+    stale = list(
+        db.scalars(
+            select(ApprovalRequest).where(
+                ApprovalRequest.status == "pending",
+                ApprovalRequest.expires_at <= now,
+            )
+        ).all()
+    )
+    if stale:
+        for row in stale:
+            row.status = "expired"
+            proposal = db.get(RemediationProposal, row.proposal_id)
+            if proposal is not None and proposal.status == "pending_approval":
+                proposal.status = "expired"
+        db.commit()
+
+
 @router.get("", response_model=ApprovalListResponse)
 def list_approvals(
     _staff: User = Depends(require_roles(RoleName.ENGINEER, RoleName.ADMINISTRATOR)),
@@ -66,6 +88,7 @@ def list_approvals(
     List pending or historical Category 2 approval requests.
     Restricted to IT Support Engineers and Administrators; Employees receive 403.
     """
+    _expire_stale_pending_approvals(db)
     stmt = (
         select(ApprovalRequest)
         .options(

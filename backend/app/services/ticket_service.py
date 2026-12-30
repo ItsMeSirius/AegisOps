@@ -162,6 +162,7 @@ def _serialize_ticket_summary_dict(db: Session, ticket: Ticket) -> dict[str, Any
         .where(
             ApprovalRequest.ticket_id == ticket.id,
             ApprovalRequest.status == "pending",
+            ApprovalRequest.expires_at > utc_now(),
         )
         .order_by(ApprovalRequest.created_at.desc())
     )
@@ -170,7 +171,9 @@ def _serialize_ticket_summary_dict(db: Session, ticket: Ticket) -> dict[str, Any
     assignee = ticket.assigned_to or (db.get(User, ticket.assigned_to_id) if ticket.assigned_to_id else None)
 
     ai_status = "not_started"
-    if pending_appr is not None or (latest_wf and latest_wf.status == "paused_for_approval"):
+    if ticket.status in ("resolved", "closed"):
+        ai_status = "completed"
+    elif pending_appr is not None or (latest_wf and latest_wf.status == "paused_for_approval"):
         ai_status = "paused_for_approval"
     elif latest_wf is not None:
         ai_status = latest_wf.status

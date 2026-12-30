@@ -285,23 +285,36 @@ class SupportChatAgent:
                 ],
             )
 
+        lower_msg = message.lower()
+        filtered_ctx = tickets_ctx
+        open_only = "open" in lower_msg and "all" not in lower_msg and "resolved" not in lower_msg
+        if open_only:
+            open_matches = [
+                t for t in tickets_ctx if str(t["status"]).lower() not in ("resolved", "closed")
+            ]
+            if open_matches:
+                filtered_ctx = open_matches
+
         summary_lines = [
             f"- {t['ticket_number']}: {t['raw_subject']} [{t['status']}, {t['priority']}]"
-            for t in tickets_ctx[:5]
+            for t in filtered_ctx[:5]
         ]
-        scope_label = (
-            "tickets you created"
-            if not _is_privileged_role(role_name)
-            else "active enterprise support tickets"
-        )
+        if open_only:
+            scope_label = "open tickets you created" if not _is_privileged_role(role_name) else "open enterprise support tickets"
+        else:
+            scope_label = (
+                "tickets you created"
+                if not _is_privileged_role(role_name)
+                else "active enterprise support tickets"
+            )
         return ChatResponseAI(
             reply=(
-                f"Here is a summary of {scope_label} ({len(tickets_ctx)} visible):\n"
+                f"Here is a summary of {scope_label} ({len(filtered_ctx)} visible):\n"
                 + "\n".join(summary_lines)
             ),
-            referenced_ticket_numbers=[t["ticket_number"] for t in tickets_ctx[:5]],
+            referenced_ticket_numbers=[t["ticket_number"] for t in filtered_ctx[:5]],
             suggested_followups=[
-                f"What is the status of {tickets_ctx[0]['ticket_number']}?",
+                f"What is the status of {filtered_ctx[0]['ticket_number']}?",
                 "Are any tickets awaiting approval or verification?",
             ],
         )

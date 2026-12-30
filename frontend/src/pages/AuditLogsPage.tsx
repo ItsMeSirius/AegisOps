@@ -25,17 +25,42 @@ import { formatDateTime } from "@/lib/utils";
 import type { AuditLogItem } from "@/types/api";
 
 const COMMON_EVENT_TYPES = [
-  "ticket.created",
-  "ticket.investigated",
-  "ticket.resolved",
-  "ticket.reopened",
-  "approval.requested",
-  "approval.decided",
+  "admin.user_role_updated",
+  "approval.decision_denied",
   "approval.executed",
-  "tool.executed",
-  "policy.updated",
-  "user.role_updated",
+  "approval.expired",
+  "approval.expired_blocked",
+  "approval.modification_requested",
+  "approval.replay_blocked",
+  "approval.requested",
+  "approval.tamper_blocked",
+  "approval.unauthorized_decider_blocked",
   "auth.login",
+  "auth.login_failed",
+  "auth.register",
+  "chat.access_denied",
+  "chat.prompt_injection_detected",
+  "chat.query",
+  "policy.evaluated",
+  "policy.update_denied",
+  "policy.updated",
+  "security.prompt_injection_detected",
+  "ticket.access_denied",
+  "ticket.attachment_uploaded",
+  "ticket.created",
+  "ticket.investigation_triggered",
+  "ticket.message_added",
+  "ticket.reopened",
+  "ticket.resolution_confirmed",
+  "ticket.resolution_rejected",
+  "ticket.resolved",
+  "tool.diagnostic_blocked",
+  "tool.diagnostic_executed",
+  "tool.remediation_blocked",
+  "tool.remediation_executed",
+  "workflow.completed",
+  "workflow.intake",
+  "workflow.paused_for_approval",
 ];
 
 export function AuditLogsPage() {
@@ -145,13 +170,13 @@ export function AuditLogsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead className="w-8" />
-                <TableHead>Timestamp</TableHead>
-                <TableHead>Event Type</TableHead>
-                <TableHead>Actor</TableHead>
-                <TableHead>Resource</TableHead>
-                <TableHead>Action</TableHead>
-                <TableHead>Outcome</TableHead>
+                <TableHead className="w-7 px-2" />
+                <TableHead className="px-2">Timestamp</TableHead>
+                <TableHead className="px-2">Event Type</TableHead>
+                <TableHead className="px-2">Actor</TableHead>
+                <TableHead className="px-2">Resource</TableHead>
+                <TableHead className="px-2">Action</TableHead>
+                <TableHead className="px-2">Outcome</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -170,39 +195,39 @@ export function AuditLogsPage() {
                         className="cursor-pointer"
                         onClick={() => toggleRow(entry.id)}
                       >
-                        <TableCell>
+                        <TableCell className="px-2">
                           {expanded ? (
                             <ChevronDown className="h-4 w-4 text-slate-500" />
                           ) : (
                             <ChevronRight className="h-4 w-4 text-slate-500" />
                           )}
                         </TableCell>
-                        <TableCell className="text-xs text-slate-500 whitespace-nowrap">
+                        <TableCell className="px-2 text-[11px] text-slate-500 whitespace-nowrap">
                           {formatDateTime(entry.created_at)}
                         </TableCell>
-                        <TableCell className="font-mono text-xs font-semibold text-slate-900">
+                        <TableCell className="px-2 font-mono text-[11px] font-semibold text-slate-900 break-all max-w-[200px]">
                           {entry.event_type}
                         </TableCell>
-                        <TableCell className="text-xs">
-                          <div className="font-medium text-slate-800">
+                        <TableCell className="px-2 text-xs max-w-[170px]">
+                          <div className="font-medium text-slate-800 truncate">
                             {entry.actor_email || "system"}
                           </div>
                           {entry.actor_role && (
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[11px] text-slate-500 truncate">
                               {entry.actor_role}
                             </div>
                           )}
                         </TableCell>
-                        <TableCell className="text-xs font-mono text-slate-600">
+                        <TableCell className="px-2 text-[11px] font-mono text-slate-600 max-w-[140px] truncate">
                           {entry.resource_type}
                           {entry.resource_id ? `:${entry.resource_id.slice(0, 8)}` : ""}
                         </TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="font-mono text-[11px]">
+                        <TableCell className="px-2">
+                          <Badge variant="outline" className="font-mono text-[10px]">
                             {entry.action}
                           </Badge>
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="px-2">
                           <StatusBadge status={entry.outcome} />
                         </TableCell>
                       </TableRow>

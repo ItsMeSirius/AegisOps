@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   Bot,
   ExternalLink,
@@ -59,7 +59,12 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
     },
   ]);
 
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const staff = isStaffRole(user.role);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, sending]);
 
   useEffect(() => {
     let active = true;
@@ -298,6 +303,7 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
               )}
             </div>
           ))}
+          <div ref={messagesEndRef} />
         </CardContent>
 
         <form

@@ -105,17 +105,22 @@ def serialize_ticket_summary(
 
     resolved_inv_status = ai_investigation_status
     if resolved_inv_status is None:
-        investigations = getattr(ticket, "investigations", None) or []
-        if investigations:
-            resolved_inv_status = investigations[-1].status
+        if ticket.status in ("resolved", "closed"):
+            resolved_inv_status = "completed"
         else:
-            resolved_inv_status = "not_started"
+            investigations = getattr(ticket, "investigations", None) or []
+            if investigations:
+                latest_inv = max(investigations, key=lambda i: i.started_at)
+                resolved_inv_status = latest_inv.status
+            else:
+                resolved_inv_status = "not_started"
 
     resolved_wf_status = latest_workflow_status
     if resolved_wf_status is None:
         workflow_states = getattr(ticket, "workflow_states", None) or []
         if workflow_states:
-            resolved_wf_status = workflow_states[-1].status
+            latest_wf = max(workflow_states, key=lambda w: w.created_at)
+            resolved_wf_status = latest_wf.status
 
     return TicketSummaryOut(
         id=ticket.id,
@@ -149,12 +154,21 @@ def serialize_ticket_summary(
 def serialize_ticket_message(msg: TicketMessage) -> TicketMessageOut:
     """Serialize a ``TicketMessage`` ORM row."""
     sender = getattr(msg, "sender", None)
+    if msg.sender_type == "ai_agent":
+        sender_name = "AegisOps AI Agent"
+        sender_email = None
+    elif msg.sender_type == "system":
+        sender_name = "System"
+        sender_email = None
+    else:
+        sender_name = sender.full_name if sender is not None else None
+        sender_email = sender.email if sender is not None else None
     return TicketMessageOut(
         id=msg.id,
         ticket_id=msg.ticket_id,
         sender_id=msg.sender_id,
-        sender_email=sender.email if sender is not None else None,
-        sender_name=sender.full_name if sender is not None else None,
+        sender_email=sender_email,
+        sender_name=sender_name,
         sender_type=msg.sender_type,
         message_type=msg.message_type,
         body=msg.body,

@@ -775,7 +775,9 @@ export function TicketDetailPage({
                     </div>
 
                     <div className="text-xs text-slate-700">
-                      <span className="font-semibold text-slate-900">Rationale: </span>
+                      <span className="font-semibold text-slate-900">
+                        Initial Triage Rationale:{" "}
+                      </span>
                       {latestClassification.rationale}
                     </div>
 
@@ -1268,8 +1270,8 @@ export function TicketDetailPage({
                             </span>
                             <SimulatedBadge />
                           </div>
-                          <pre className="font-mono text-[11px] text-slate-600 overflow-x-auto">
-                            {JSON.stringify(d.findings_json)}
+                          <pre className="font-mono text-[11px] text-slate-600 overflow-x-auto whitespace-pre-wrap">
+                            {JSON.stringify(d.findings_json, null, 2)}
                           </pre>
                         </div>
                       ))}
@@ -1301,8 +1303,8 @@ export function TicketDetailPage({
                             </span>
                             <SimulatedBadge />
                           </div>
-                          <pre className="font-mono text-[11px] text-emerald-800 overflow-x-auto">
-                            {JSON.stringify(d.findings_json)}
+                          <pre className="font-mono text-[11px] text-emerald-800 overflow-x-auto whitespace-pre-wrap">
+                            {JSON.stringify(d.findings_json, null, 2)}
                           </pre>
                         </div>
                       ))}
@@ -1468,8 +1470,8 @@ export function TicketDetailPage({
                           {formatDateTime(exec.executed_at)}
                         </TableCell>
                         <TableCell className="max-w-xs">
-                          <pre className="font-mono text-[11px] text-slate-700 truncate">
-                            {exec.error_message || JSON.stringify(exec.output_json)}
+                          <pre className="font-mono text-[11px] text-slate-700 whitespace-pre-wrap break-all max-h-40 overflow-y-auto">
+                            {exec.error_message || JSON.stringify(exec.output_json, null, 2)}
                           </pre>
                         </TableCell>
                       </TableRow>

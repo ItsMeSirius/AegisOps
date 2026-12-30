@@ -252,20 +252,20 @@ export function TicketsPage({ onNavigate }: TicketsPageProps) {
             </SelectContent>
           </Select>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-1.5 min-w-[148px]">
             <Select
               value={sortBy}
               onValueChange={(v) =>
                 setSortBy(v as "created_at" | "priority" | "status")
               }
             >
-              <SelectTrigger aria-label="Sort by field">
+              <SelectTrigger aria-label="Sort by field" className="min-w-[116px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="created_at">Sort: Created</SelectItem>
-                <SelectItem value="priority">Sort: Priority</SelectItem>
-                <SelectItem value="status">Sort: Status</SelectItem>
+                <SelectItem value="created_at">Created</SelectItem>
+                <SelectItem value="priority">Priority</SelectItem>
+                <SelectItem value="status">Status</SelectItem>
               </SelectContent>
             </Select>
             <Button
@@ -398,9 +398,11 @@ export function TicketsPage({ onNavigate }: TicketsPageProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-700">Category</label>
+                <label className="text-xs font-medium text-slate-700" htmlFor="ticket-category">
+                  Category
+                </label>
                 <Select value={category} onValueChange={setCategory}>
-                  <SelectTrigger>
+                  <SelectTrigger id="ticket-category" aria-label="Category">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -414,12 +416,14 @@ export function TicketsPage({ onNavigate }: TicketsPageProps) {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-700">Urgency</label>
+                <label className="text-xs font-medium text-slate-700" htmlFor="ticket-urgency">
+                  Urgency
+                </label>
                 <Select
                   value={urgency}
                   onValueChange={(v) => setUrgency(v as TicketUrgency)}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="ticket-urgency" aria-label="Urgency">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -434,11 +438,11 @@ export function TicketsPage({ onNavigate }: TicketsPageProps) {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-slate-700">
+                <label className="text-xs font-medium text-slate-700" htmlFor="ticket-system">
                   Affected System
                 </label>
                 <Select value={systemSelection} onValueChange={setSystemSelection}>
-                  <SelectTrigger>
+                  <SelectTrigger id="ticket-system" aria-label="Affected System">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
