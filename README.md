@@ -172,7 +172,7 @@ Copy `.env.example` to `.env` (never commit real secrets). Core variables:
 | Variable | Description | Example / Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Google Gemini API key (leave empty to exercise deterministic fallback) | `your-gemini-api-key-here` |
-| `GEMINI_MODEL` | Google Gemini model ID | `gemini-2.5-flash` |
+| `GEMINI_MODEL` | Google Gemini model ID | `gemini-3.5-flash-lite` |
 | `DATABASE_URL` | PostgreSQL DSN (or SQLite for quick local runs) | `postgresql+psycopg://itsm:itsm_dev_password@localhost:5432/enterprise_it_support` |
 | `REDIS_URL` | Redis URL for distributed rate limiting (falls back to memory cleanly if absent) | `redis://localhost:6379/0` |
 | `JWT_SECRET_KEY` | Secret key signing JWTs (use >=32 random bytes in production) | `change-this-in-production...` |
@@ -239,7 +239,7 @@ docker compose up --build -d
 
 1. **Managed PostgreSQL + FastAPI Backend (Render Blueprint or Railway):**
    - Root `render.yaml` provisions PostgreSQL 16 (`enterprise-it-db`) and the Python web service from `backend/` (`pip install -r requirements.txt`, `alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/health`).
-   - Set environment variables: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`, `DATABASE_URL` (managed Postgres), `JWT_SECRET_KEY`, and `CORS_ORIGINS=https://your-app.vercel.app`.
+   - Set environment variables: `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `DATABASE_URL` (managed Postgres), `JWT_SECRET_KEY`, and `CORS_ORIGINS=https://your-app.vercel.app`.
 2. **React Frontend (Vercel):**
    - Import the repo into Vercel with **Root Directory** set to `frontend` (uses `frontend/vercel.json` SPA rewrites).
    - Set Environment Variable `VITE_API_URL=https://your-backend.onrender.com`.

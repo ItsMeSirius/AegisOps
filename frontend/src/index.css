@@ -34,30 +34,68 @@
   }
 }
 
-@keyframes aegis-float-a {
-  0%, 100% {
-    transform: translate3d(0, 0px, 0) rotate(var(--card-rot, 0deg));
-  }
-  50% {
-    transform: translate3d(4px, -11px, 0) rotate(calc(var(--card-rot, 0deg) + 1.4deg));
+:root {
+  --orbit-r: 320px;
+  --orbit-inner-r: 185px;
+  --orbit-outer-r: 410px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --orbit-r: 320px;
+    --orbit-inner-r: 255px;
+    --orbit-outer-r: 410px;
   }
 }
 
-@keyframes aegis-float-b {
-  0%, 100% {
-    transform: translate3d(0, 0px, 0) rotate(var(--card-rot, 0deg));
-  }
-  50% {
-    transform: translate3d(-5px, -14px, 0) rotate(calc(var(--card-rot, 0deg) - 1.5deg));
+@media (min-width: 1024px) {
+  :root {
+    --orbit-r: 415px;
+    --orbit-inner-r: 325px;
+    --orbit-outer-r: 505px;
   }
 }
 
-@keyframes aegis-float-c {
-  0%, 100% {
-    transform: translate3d(0, 0px, 0) rotate(var(--card-rot, 0deg));
+@media (min-width: 1280px) {
+  :root {
+    --orbit-r: 460px;
+    --orbit-inner-r: 350px;
+    --orbit-outer-r: 560px;
   }
-  50% {
-    transform: translate3d(3px, 10px, 0) rotate(calc(var(--card-rot, 0deg) - 1.2deg));
+}
+
+@media (min-width: 1536px) {
+  :root {
+    --orbit-r: 495px;
+    --orbit-inner-r: 380px;
+    --orbit-outer-r: 600px;
+  }
+}
+
+@keyframes aegis-orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aegis-orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes aegis-orbit-counter-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
   }
 }
 
@@ -81,19 +119,26 @@
   }
 }
 
-.aegis-drift-a {
-  animation: aegis-float-a var(--card-dur, 9s) ease-in-out infinite;
-  animation-delay: var(--card-delay, 0s);
+.aegis-orbit-cw {
+  animation: aegis-orbit-cw var(--orbit-dur, 32s) linear infinite;
+  will-change: transform;
 }
 
-.aegis-drift-b {
-  animation: aegis-float-b var(--card-dur, 11s) ease-in-out infinite;
-  animation-delay: var(--card-delay, 0s);
+.aegis-orbit-ccw {
+  animation: aegis-orbit-ccw var(--orbit-dur, 24s) linear infinite;
+  will-change: transform;
 }
 
-.aegis-drift-c {
-  animation: aegis-float-c var(--card-dur, 10s) ease-in-out infinite;
-  animation-delay: var(--card-delay, 0s);
+.aegis-orbit-counter-cw {
+  transform-origin: 0 0;
+  animation: aegis-orbit-counter-cw var(--orbit-dur, 32s) linear infinite;
+  will-change: transform;
+}
+
+.aegis-orbit-paused .aegis-orbit-cw,
+.aegis-orbit-paused .aegis-orbit-ccw,
+.aegis-orbit-paused .aegis-orbit-counter-cw {
+  animation-play-state: paused !important;
 }
 
 .aegis-fade-up {
@@ -105,9 +150,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aegis-drift-a,
-  .aegis-drift-b,
-  .aegis-drift-c,
   .aegis-fade-up,
   .aegis-caret {
     animation: none !important;

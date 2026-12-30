@@ -51,7 +51,7 @@ class Settings(BaseSettings):
 
     # Google Gemini LLM
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-helium"
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
     GEMINI_TIMEOUT_SECONDS: float = Field(default=45.0, gt=0.0)
     GEMINI_MAX_RETRIES: int = Field(default=2, ge=0, le=10)
 

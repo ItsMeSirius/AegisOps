@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import {
   AlertCircle,
-  Bot,
   CheckCircle2,
   KeyRound,
   Lock,
   ShieldCheck,
   UserPlus,
 } from "lucide-react";
+import { AegisLogo } from "@/components/AegisLogo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -136,9 +136,7 @@ export function LoginPage({
         <div className="lg:col-span-2 rounded-xl bg-slate-900 text-slate-100 p-6 flex flex-col justify-between shadow-lg">
           <div className="space-y-5">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-600 text-white shadow">
-                <Bot className="h-6 w-6" />
-              </div>
+              <AegisLogo size={40} inverted className="shrink-0 shadow" />
               <div>
                 <h1 className="text-lg font-semibold tracking-tight text-white">
                   AegisOps ITSM
@@ -372,28 +370,30 @@ export function LoginPage({
                 One-click sign-in to inspect Employee, IT Engineer, and Administrator RBAC scopes.
               </CardDescription>
             </CardHeader>
-            <CardContent className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <CardContent className="grid grid-cols-1 gap-2 pt-1">
               {DEV_DEMO_ACCOUNTS.map((acct) => (
                 <button
                   key={acct.role}
                   type="button"
                   disabled={loading}
                   onClick={() => handleDemoSignIn(acct.email, acct.password)}
-                  className="rounded-md border border-slate-200 bg-slate-50 p-3 text-left transition-colors hover:border-blue-400 hover:bg-blue-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50"
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left transition-colors hover:border-blue-400 hover:bg-blue-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50"
                 >
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-xs font-semibold text-slate-900">
-                      {acct.label}
-                    </span>
-                    <Badge variant="outline" className="text-[10px] px-1.5 py-0">
-                      Demo
-                    </Badge>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-slate-900">
+                        {acct.label}
+                      </span>
+                      <Badge variant="outline" className="text-[10px] px-1.5 py-0">
+                        Demo
+                      </Badge>
+                    </div>
+                    <div className="mt-0.5 text-[11px] text-slate-500 leading-snug">
+                      {acct.description}
+                    </div>
                   </div>
-                  <div className="mt-1 font-mono text-[10px] text-slate-600 break-all">
+                  <div className="font-mono text-[11px] text-slate-700 shrink-0 whitespace-nowrap">
                     {acct.email}
-                  </div>
-                  <div className="mt-1 text-[11px] text-slate-500 leading-snug">
-                    {acct.description}
                   </div>
                 </button>
               ))}

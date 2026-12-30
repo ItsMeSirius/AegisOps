@@ -115,13 +115,12 @@ const SCENARIOS: Record<
   },
 };
 
-interface FloatingCardSpec {
+interface OrbitCardSpec {
   id: string;
-  className: string;
+  angleDeg: number;
+  width: string;
   rot: string;
-  dur: string;
-  delay: string;
-  drift: "aegis-drift-a" | "aegis-drift-b" | "aegis-drift-c";
+  desktopOnly?: boolean;
   surface: string;
   eyebrow: string;
   value: string;
@@ -130,15 +129,15 @@ interface FloatingCardSpec {
   bars?: number[];
 }
 
-const PERIMETER_CARDS: FloatingCardSpec[] = [
-  // Left outer halo
+const ORBIT_DURATION = "32s";
+const INNER_ORBIT_DURATION = "22s";
+
+const ORBIT_CARDS: OrbitCardSpec[] = [
   {
     id: "c-http-ok",
-    className: "left-[2%] top-[13%] w-[126px] hidden md:block",
-    rot: "-9deg",
-    dur: "9.5s",
-    delay: "0s",
-    drift: "aegis-drift-a",
+    angleDeg: 15,
+    width: "126px",
+    rot: "-6deg",
     surface: "bg-[#E6EFEA] border-[#CEDFD6] text-[#1D4031]",
     eyebrow: "health check",
     value: "200 OK",
@@ -146,77 +145,21 @@ const PERIMETER_CARDS: FloatingCardSpec[] = [
     dotColor: "bg-[#2D6A4F]",
   },
   {
-    id: "c-p1-alert",
-    className: "left-[10%] top-[34%] w-[142px] hidden lg:block",
-    rot: "7deg",
-    dur: "11s",
-    delay: "-2s",
-    drift: "aegis-drift-b",
-    surface: "bg-[#F4E8E6] border-[#E7CFCB] text-[#6B241D]",
-    eyebrow: "INC-2026-0003",
-    value: "P1 · 502",
-    sub: "app-api-01",
-    dotColor: "bg-[#B83227]",
-  },
-  {
-    id: "c-cpu",
-    className: "left-[3%] top-[55%] w-[128px] hidden md:block",
-    rot: "-12deg",
-    dur: "10.5s",
-    delay: "-4s",
-    drift: "aegis-drift-c",
+    id: "c-tr-top",
+    angleDeg: 45,
+    width: "118px",
+    rot: "5deg",
+    desktopOnly: true,
     surface: "bg-[#ECEBE8] border-[#DDDBD5] text-[#292524]",
-    eyebrow: "cpu usage",
-    value: "28.4%",
-    bars: [35, 48, 32, 60, 42, 28, 30],
+    eyebrow: "tls cert",
+    value: "68 days",
+    sub: "edge valid",
   },
-  {
-    id: "c-sha",
-    className: "left-[15%] bottom-[16%] w-[140px] hidden xl:block",
-    rot: "11deg",
-    dur: "12s",
-    delay: "-1.5s",
-    drift: "aegis-drift-a",
-    surface: "bg-[#1C1C1B] border-black/20 text-[#F5F5F4]",
-    eyebrow: "sha-256 bound",
-    value: "ac0a2f10…",
-    sub: "single-use nonce",
-    dotColor: "bg-emerald-400",
-  },
-  {
-    id: "c-sso",
-    className: "left-[6%] bottom-[8%] w-[124px] hidden lg:block opacity-70",
-    rot: "-6deg",
-    dur: "9s",
-    delay: "-3s",
-    drift: "aegis-drift-b",
-    surface: "bg-[#E6ECF3] border-[#CDD9E7] text-[#1E3A5F]",
-    eyebrow: "auth01.prod",
-    value: "MFA Sync",
-    sub: "unlocked",
-  },
-  {
-    id: "c-tl-top",
-    className: "left-[21%] top-[10%] w-[112px] hidden xl:block opacity-90",
-    rot: "13deg",
-    dur: "11.5s",
-    delay: "-5s",
-    drift: "aegis-drift-c",
-    surface: "bg-[#FFFFFF] border-black/[0.08] text-[#111111]",
-    eyebrow: "latency",
-    value: "9.4 ms",
-    sub: "vpn-gw01",
-    dotColor: "bg-[#2D6A4F]",
-  },
-
-  // Right outer halo
   {
     id: "c-blocked",
-    className: "right-[2%] top-[14%] w-[138px] hidden md:block",
-    rot: "10deg",
-    dur: "10s",
-    delay: "-1s",
-    drift: "aegis-drift-b",
+    angleDeg: 75,
+    width: "136px",
+    rot: "-5deg",
     surface: "bg-[#1C1C1B] border-black/20 text-[#F5F5F4]",
     eyebrow: "validation 422",
     value: "Blocked",
@@ -225,11 +168,10 @@ const PERIMETER_CARDS: FloatingCardSpec[] = [
   },
   {
     id: "c-gemini",
-    className: "right-[11%] top-[36%] w-[136px] hidden lg:block",
-    rot: "-8deg",
-    dur: "11.2s",
-    delay: "-3.5s",
-    drift: "aegis-drift-a",
+    angleDeg: 105,
+    width: "132px",
+    rot: "6deg",
+    desktopOnly: true,
     surface: "bg-[#E6ECF3] border-[#CEDAE8] text-[#1D3557]",
     eyebrow: "structured ai",
     value: "Gemini 3.5",
@@ -238,11 +180,9 @@ const PERIMETER_CARDS: FloatingCardSpec[] = [
   },
   {
     id: "c-disk",
-    className: "right-[3%] top-[56%] w-[128px] hidden md:block",
-    rot: "12deg",
-    dur: "9.8s",
-    delay: "-2.2s",
-    drift: "aegis-drift-c",
+    angleDeg: 135,
+    width: "128px",
+    rot: "-7deg",
     surface: "bg-[#F4ECE0] border-[#E7D8C3] text-[#6B4211]",
     eyebrow: "db01.prod",
     value: "92.4% disk",
@@ -251,11 +191,10 @@ const PERIMETER_CARDS: FloatingCardSpec[] = [
   },
   {
     id: "c-approved",
-    className: "right-[15%] bottom-[16%] w-[136px] hidden xl:block",
-    rot: "-10deg",
-    dur: "12.5s",
-    delay: "-4.2s",
-    drift: "aegis-drift-b",
+    angleDeg: 165,
+    width: "136px",
+    rot: "4deg",
+    desktopOnly: true,
     surface: "bg-[#E6EFEA] border-[#C9DDD2] text-[#1D4031]",
     eyebrow: "admin gate",
     value: "Approved",
@@ -264,66 +203,130 @@ const PERIMETER_CARDS: FloatingCardSpec[] = [
   },
   {
     id: "c-rbac",
-    className: "right-[6%] bottom-[8%] w-[122px] hidden lg:block opacity-70",
-    rot: "7deg",
-    dur: "10.2s",
-    delay: "-0.8s",
-    drift: "aegis-drift-a",
+    angleDeg: 195,
+    width: "122px",
+    rot: "-5deg",
     surface: "bg-[#FFFFFF] border-black/[0.08] text-[#111111]",
     eyebrow: "audit log",
     value: "3-Role",
     sub: "RBAC isolated",
   },
   {
-    id: "c-tr-top",
-    className: "right-[21%] top-[10%] w-[114px] hidden xl:block opacity-90",
-    rot: "-11deg",
-    dur: "10.8s",
-    delay: "-6s",
-    drift: "aegis-drift-c",
+    id: "c-sso",
+    angleDeg: 225,
+    width: "124px",
+    rot: "6deg",
+    desktopOnly: true,
+    surface: "bg-[#E6ECF3] border-[#CDD9E7] text-[#1E3A5F]",
+    eyebrow: "auth01.prod",
+    value: "MFA Sync",
+    sub: "unlocked",
+  },
+  {
+    id: "c-sha",
+    angleDeg: 255,
+    width: "138px",
+    rot: "-6deg",
+    surface: "bg-[#1C1C1B] border-black/20 text-[#F5F5F4]",
+    eyebrow: "sha-256 bound",
+    value: "ac0a2f10…",
+    sub: "single-use nonce",
+    dotColor: "bg-emerald-400",
+  },
+  {
+    id: "c-cpu",
+    angleDeg: 285,
+    width: "128px",
+    rot: "5deg",
+    desktopOnly: true,
     surface: "bg-[#ECEBE8] border-[#DDDBD5] text-[#292524]",
-    eyebrow: "tls cert",
-    value: "68 days",
-    sub: "edge valid",
+    eyebrow: "cpu usage",
+    value: "28.4%",
+    bars: [35, 48, 32, 60, 42, 28, 30],
+  },
+  {
+    id: "c-p1-alert",
+    angleDeg: 315,
+    width: "138px",
+    rot: "-5deg",
+    surface: "bg-[#F4E8E6] border-[#E7CFCB] text-[#6B241D]",
+    eyebrow: "INC-2026-0003",
+    value: "P1 · 502",
+    sub: "app-api-01",
+    dotColor: "bg-[#B83227]",
+  },
+  {
+    id: "c-tl-top",
+    angleDeg: 345,
+    width: "116px",
+    rot: "7deg",
+    desktopOnly: true,
+    surface: "bg-[#FFFFFF] border-black/[0.08] text-[#111111]",
+    eyebrow: "latency",
+    value: "9.4 ms",
+    sub: "vpn-gw01",
+    dotColor: "bg-[#2D6A4F]",
   },
 ];
 
-function FloatingTile({ card }: { card: FloatingCardSpec }) {
-  const style = {
-    "--card-rot": card.rot,
-    "--card-dur": card.dur,
-    "--card-delay": card.delay,
+const INNER_ORBIT_NODES = [
+  { angleDeg: 0, color: "bg-[#2D6A4F]" },
+  { angleDeg: 90, color: "bg-[#2563EB]" },
+  { angleDeg: 180, color: "bg-[#B7791F]" },
+  { angleDeg: 270, color: "bg-[#B83227]" },
+];
+
+function OrbitTile({ card }: { card: OrbitCardSpec }) {
+  const armStyle: CSSProperties = {
+    transform: `rotate(${card.angleDeg}deg) translateY(calc(var(--orbit-r) * -1)) rotate(${-card.angleDeg}deg)`,
+  };
+  const counterStyle = {
+    "--orbit-dur": ORBIT_DURATION,
   } as CSSProperties;
 
   return (
     <div
-      aria-hidden="true"
-      style={style}
-      className={`pointer-events-none select-none absolute rounded-2xl border px-3.5 py-3 shadow-[0_12px_30px_-14px_rgba(17,17,17,0.18)] ${card.surface} ${card.drift} ${card.className}`}
+      style={armStyle}
+      className={`absolute left-1/2 top-1/2 w-0 h-0 ${
+        card.desktopOnly ? "invisible lg:visible" : "visible"
+      }`}
     >
-      <div className="flex items-center justify-between gap-2 text-[9px] uppercase tracking-[0.09em] opacity-65 font-medium">
-        <span className="truncate">{card.eyebrow}</span>
-        {card.dotColor && (
-          <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${card.dotColor}`} />
-        )}
-      </div>
-      <div className="mt-1 text-[13px] font-semibold tracking-tight leading-tight">
-        {card.value}
-      </div>
-      {card.sub && (
-        <div className="mt-0.5 text-[10px] opacity-70 truncate">{card.sub}</div>
-      )}
-      {card.bars && (
-        <div className="mt-2 flex items-end gap-1 h-5">
-          {card.bars.map((h, i) => (
-            <span
-              key={i}
-              style={{ height: `${h}%` }}
-              className="flex-1 rounded-[2px] bg-current opacity-25"
-            />
-          ))}
+      <div
+        style={counterStyle}
+        className="aegis-orbit-counter-cw flex h-0 w-0 items-center justify-center"
+      >
+        <div className="shrink-0 scale-[0.82] lg:scale-[0.9] xl:scale-100 opacity-80 lg:opacity-100">
+          <div
+            aria-hidden="true"
+            style={{ width: card.width, transform: `rotate(${card.rot})` }}
+            className={`rounded-2xl border px-3.5 py-3 shadow-[0_14px_34px_-14px_rgba(17,17,17,0.22)] ${card.surface}`}
+          >
+            <div className="flex items-center justify-between gap-2 text-[9px] uppercase tracking-[0.09em] opacity-65 font-medium">
+              <span className="truncate">{card.eyebrow}</span>
+              {card.dotColor && (
+                <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${card.dotColor}`} />
+              )}
+            </div>
+            <div className="mt-1 text-[13px] font-semibold tracking-tight leading-tight">
+              {card.value}
+            </div>
+            {card.sub && (
+              <div className="mt-0.5 text-[10px] opacity-70 truncate">{card.sub}</div>
+            )}
+            {card.bars && (
+              <div className="mt-2 flex items-end gap-1 h-5">
+                {card.bars.map((h, i) => (
+                  <span
+                    key={i}
+                    style={{ height: `${h}%` }}
+                    className="flex-1 rounded-[2px] bg-current opacity-25"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -342,6 +345,9 @@ export function LandingPage({
   // Auto-playing product film state
   const [filmChapter, setFilmChapter] = useState<FilmChapter>(0);
   const [filmPlaying, setFilmPlaying] = useState(true);
+
+  // Hero circular orbit motion state (explicit WCAG pause/play control)
+  const [orbitPlaying, setOrbitPlaying] = useState(true);
 
   // Interactive workflow scenario toggle
   const [scenario, setScenario] = useState<ScenarioKey>("outage");
@@ -559,19 +565,87 @@ export function LandingPage({
       </header>
 
       <main id="top">
-        {/* 2. Cosmos-Style Warm Alabaster Centered Hero with Drifting Perimeter Field */}
-        <section className="relative flex min-h-[calc(100svh-4rem)] max-h-[880px] flex-col justify-between bg-[#F8F7F5] pt-12 sm:pt-16 pb-0 overflow-hidden">
-          {/* Drifting perimeter micro-cards */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            {PERIMETER_CARDS.map((card) => (
-              <FloatingTile key={card.id} card={card} />
-            ))}
+        {/* 2. Cosmos-Style Warm Alabaster Centered Hero with Circular Orbital Field */}
+        <section
+          className={`relative flex min-h-[calc(100svh-4rem)] max-h-[880px] flex-col justify-between bg-[#F8F7F5] pt-12 sm:pt-16 pb-0 overflow-hidden ${
+            orbitPlaying ? "" : "aegis-orbit-paused"
+          }`}
+        >
+          {/* Concentric Circular Orbital Field (Cosmos-inspired perpetual rotation) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+          >
+            {/* Outer subtle architectural halo ring */}
+            <div
+              style={{
+                width: "calc(var(--orbit-outer-r) * 2)",
+                height: "calc(var(--orbit-outer-r) * 2)",
+              }}
+              className="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/[0.045]"
+            />
+
+            {/* Inner counter-rotating precision ring (centered independently of rotation) */}
+            <div
+              style={{
+                width: "calc(var(--orbit-inner-r) * 2)",
+                height: "calc(var(--orbit-inner-r) * 2)",
+              }}
+              className="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2"
+            >
+              <div
+                style={{ "--orbit-dur": INNER_ORBIT_DURATION } as CSSProperties}
+                className="aegis-orbit-ccw relative h-full w-full rounded-full border border-dashed border-black/[0.095]"
+              >
+                {INNER_ORBIT_NODES.map((node) => (
+                  <div
+                    key={node.angleDeg}
+                    style={{
+                      transform: `rotate(${node.angleDeg}deg) translateY(calc(var(--orbit-inner-r) * -1))`,
+                    }}
+                    className="absolute left-1/2 top-1/2 w-0 h-0 flex items-center justify-center"
+                  >
+                    <span
+                      className={`h-2 w-2 shrink-0 rounded-full ${node.color} opacity-65 ring-4 ring-[#F8F7F5]`}
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Primary clockwise circular orbit (centered independently of rotation) */}
+            <div
+              style={{
+                width: "calc(var(--orbit-r) * 2)",
+                height: "calc(var(--orbit-r) * 2)",
+              }}
+              className="hidden md:block absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2"
+            >
+              <div
+                style={{ "--orbit-dur": ORBIT_DURATION } as CSSProperties}
+                className="aegis-orbit-cw relative h-full w-full rounded-full border border-black/[0.07]"
+              >
+                {ORBIT_CARDS.map((card) => (
+                  <OrbitTile key={card.id} card={card} />
+                ))}
+              </div>
+            </div>
           </div>
+
+          {/* Focused radial readability cushion behind only the headline lockup */}
+          <div
+            aria-hidden="true"
+            style={{
+              background:
+                "radial-gradient(ellipse 24rem 15rem at 50% 47%, rgba(248,247,245,0.92) 45%, rgba(248,247,245,0.45) 72%, transparent 100%)",
+            }}
+            className="pointer-events-none absolute inset-0 z-[4]"
+          />
 
           {/* Soft bottom white mist fade (just like Cosmos) */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent via-[#F8F7F5]/85 to-[#FFFFFF]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-44 bg-gradient-to-b from-transparent via-[#F8F7F5]/80 to-[#FFFFFF]"
           />
 
           {/* Centered Editorial Focal Lockup */}
@@ -612,18 +686,42 @@ export function LandingPage({
             </div>
           </div>
 
-          {/* Below-the-fold Film Teaser + Rounded Top Peek */}
+          {/* Below-the-fold Film Teaser + Motion Control + Rounded Top Peek */}
           <div className="relative z-10 mt-10 flex flex-col items-center px-4 sm:px-6">
-            <button
-              type="button"
-              onClick={() => scrollTo("film")}
-              className="mb-4 inline-flex items-center gap-2 text-[12px] font-medium text-[#666661] hover:text-[#111111] transition-colors"
-            >
-              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-black/15 bg-white">
-                <Play className="h-2.5 w-2.5 fill-[#111111] text-[#111111] ml-[1px]" />
+            <div className="mb-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+              <button
+                type="button"
+                onClick={() => scrollTo("film")}
+                className="inline-flex items-center gap-2 text-[12px] font-medium text-[#666661] hover:text-[#111111] transition-colors"
+              >
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-black/15 bg-white">
+                  <Play className="h-2.5 w-2.5 fill-[#111111] text-[#111111] ml-[1px]" />
+                </span>
+                Watch an outage resolve itself
+              </button>
+              <span aria-hidden="true" className="hidden sm:inline text-black/20">
+                ·
               </span>
-              Watch an outage resolve itself
-            </button>
+              <button
+                type="button"
+                onClick={() => setOrbitPlaying((p) => !p)}
+                aria-label={orbitPlaying ? "Pause background motion" : "Play background motion"}
+                aria-pressed={!orbitPlaying}
+                className="inline-flex h-7 items-center gap-1.5 rounded-full border border-black/[0.09] bg-white/90 px-2.5 text-[11px] font-medium text-[#4A4A45] hover:bg-white hover:text-[#111111] transition-colors"
+              >
+                {orbitPlaying ? (
+                  <>
+                    <Pause className="h-2.5 w-2.5" />
+                    <span>Pause orbit</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="h-2.5 w-2.5" />
+                    <span>Play orbit</span>
+                  </>
+                )}
+              </button>
+            </div>
 
             <button
               type="button"

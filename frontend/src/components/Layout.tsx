@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import {
   Activity,
-  Bot,
   CheckSquare,
   FileSearch,
   LayoutDashboard,
@@ -13,6 +12,7 @@ import {
   Ticket,
   X,
 } from "lucide-react";
+import { AegisLogo } from "@/components/AegisLogo";
 import { RoleBadge } from "@/components/StatusBadges";
 import { Button } from "@/components/ui/button";
 import { isStaffRole } from "@/lib/constants";
@@ -140,9 +140,7 @@ export function Layout({
           onClick={() => handleNavClick("/dashboard")}
           className="flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-md bg-blue-600 text-white shadow-sm">
-            <Bot className="h-5 w-5" />
-          </div>
+          <AegisLogo size={32} inverted className="shrink-0 shadow-sm" />
           <div>
             <div className="text-sm font-semibold tracking-tight text-white">
               AegisOps ITSM
