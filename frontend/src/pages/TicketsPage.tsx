@@ -320,7 +320,7 @@ export function TicketsPage({ onNavigate }: TicketsPageProps) {
                     className="cursor-pointer"
                     onClick={() => onNavigate(`/tickets/${t.id}`)}
                   >
-                    <TableCell className="font-mono text-xs font-semibold text-blue-700 whitespace-nowrap">
+                    <TableCell className="font-mono text-xs font-semibold text-[#111111] whitespace-nowrap">
                       {t.ticket_number}
                     </TableCell>
                     <TableCell className="max-w-sm">
@@ -507,7 +507,7 @@ export function TicketsPage({ onNavigate }: TicketsPageProps) {
                 type="checkbox"
                 checked={autoInvestigate}
                 onChange={(e) => setAutoInvestigate(e.target.checked)}
-                className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
+                className="rounded border-black/20 text-[#111111] focus:ring-[#111111]"
               />
               Run 15-stage AI triage and initial diagnostic investigation immediately on submit
             </label>

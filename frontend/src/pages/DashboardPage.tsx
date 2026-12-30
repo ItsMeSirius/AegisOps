@@ -49,23 +49,23 @@ interface DashboardPageProps {
 }
 
 const PRIORITY_COLORS: Record<string, string> = {
-  P1: "#dc2626",
-  P2: "#d97706",
-  P3: "#2563eb",
-  P4: "#64748b",
+  P1: "#B83227",
+  P2: "#B7791F",
+  P3: "#1D3557",
+  P4: "#78756F",
 };
 
 const CATEGORY_COLORS = [
-  "#2563eb",
-  "#0891b2",
-  "#7c3aed",
-  "#d97706",
-  "#059669",
-  "#dc2626",
-  "#4f46e5",
-  "#db2777",
-  "#65a30d",
-  "#475569",
+  "#111111",
+  "#2D6A4F",
+  "#1D3557",
+  "#B7791F",
+  "#B83227",
+  "#57534E",
+  "#4A6572",
+  "#8B5E3C",
+  "#6B7280",
+  "#3F6254",
 ];
 
 function normalizeBuckets(
@@ -177,9 +177,9 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
           <CardContent className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <span>Open Tickets</span>
-              <FolderOpen className="h-4 w-4 text-blue-500" />
+              <FolderOpen className="h-4 w-4 text-[#1D3557]" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-blue-700 tabular-nums">
+            <div className="mt-2 text-2xl font-semibold text-[#1D3557] tabular-nums">
               {summary?.open_tickets ?? "—"}
             </div>
           </CardContent>
@@ -246,9 +246,9 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
           <CardContent className="p-4">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500">
               <span>AI Resolution Rate</span>
-              <Bot className="h-4 w-4 text-violet-500" />
+              <Bot className="h-4 w-4 text-[#111111]" />
             </div>
-            <div className="mt-2 text-2xl font-bold text-violet-700 tabular-nums">
+            <div className="mt-2 text-2xl font-semibold text-[#111111] tabular-nums">
               {summary ? `${aiRatePct}%` : "—"}
             </div>
           </CardContent>
@@ -297,21 +297,21 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
                   data={priorityData}
                   margin={{ top: 10, right: 16, left: -16, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#475569" }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#475569" }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ECEBE8" />
+                  <XAxis dataKey="label" tick={{ fontSize: 12, fill: "#666661" }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#666661" }} />
                   <Tooltip
                     contentStyle={{
-                      borderRadius: "8px",
-                      borderColor: "#cbd5e1",
+                      borderRadius: "10px",
+                      borderColor: "#E2E0DA",
                       fontSize: "12px",
                     }}
                   />
-                  <Bar dataKey="count" name="Tickets" radius={[4, 4, 0, 0]}>
+                  <Bar dataKey="count" name="Tickets" radius={[6, 6, 0, 0]}>
                     {priorityData.map((entry) => (
                       <Cell
                         key={entry.label}
-                        fill={PRIORITY_COLORS[entry.label] ?? "#2563eb"}
+                        fill={PRIORITY_COLORS[entry.label] ?? "#111111"}
                       />
                     ))}
                   </Bar>
@@ -357,8 +357,8 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
                       </Pie>
                       <Tooltip
                         contentStyle={{
-                          borderRadius: "8px",
-                          borderColor: "#cbd5e1",
+                          borderRadius: "10px",
+                          borderColor: "#E2E0DA",
                           fontSize: "12px",
                         }}
                       />
@@ -432,7 +432,7 @@ export function DashboardPage({ user, onNavigate }: DashboardPageProps) {
                     className="cursor-pointer"
                     onClick={() => onNavigate(`/tickets/${ticket.id}`)}
                   >
-                    <TableCell className="font-mono text-xs font-semibold text-blue-700 whitespace-nowrap">
+                    <TableCell className="font-mono text-xs font-semibold text-[#111111] whitespace-nowrap">
                       {ticket.ticket_number}
                     </TableCell>
                     <TableCell className="max-w-md">

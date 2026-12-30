@@ -130,46 +130,46 @@ export function LoginPage({
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#F8F7F5] text-[#111111] flex flex-col justify-center py-10 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-4xl grid grid-cols-1 lg:grid-cols-5 gap-6 items-stretch">
         {/* Left Enterprise Context Panel */}
-        <div className="lg:col-span-2 rounded-xl bg-slate-900 text-slate-100 p-6 flex flex-col justify-between shadow-lg">
+        <div className="lg:col-span-2 rounded-3xl bg-[#141413] text-[#F8F7F5] p-7 flex flex-col justify-between shadow-[0_24px_60px_-28px_rgba(17,17,17,0.45)] border border-white/[0.06]">
           <div className="space-y-5">
             <div className="flex items-center gap-3">
               <AegisLogo size={40} inverted className="shrink-0 shadow" />
               <div>
-                <h1 className="text-lg font-semibold tracking-tight text-white">
-                  AegisOps ITSM
+                <h1 className="text-lg font-semibold tracking-[-0.02em] text-white">
+                  AegisOps
                 </h1>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-white/55">
                   Autonomous IT Support &amp; Incident Operations
                 </p>
               </div>
             </div>
 
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-white/70 leading-relaxed">
               Enterprise incident triage, policy-gated remediation, and
               human-in-the-loop approval workflows powered by a 15-stage
               stateful LangGraph orchestration pipeline.
             </p>
 
-            <div className="space-y-3 pt-2 text-xs text-slate-300">
+            <div className="space-y-3 pt-2 text-xs text-white/70">
               <div className="flex items-start gap-2.5">
-                <ShieldCheck className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+                <ShieldCheck className="h-4 w-4 text-emerald-300 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white">Parameter-Bound Approvals:</strong>{" "}
                   SHA-256 canonical hashes, single-use nonces, and expiry gates.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <CheckCircle2 className="h-4 w-4 text-blue-400 shrink-0 mt-0.5" />
+                <CheckCircle2 className="h-4 w-4 text-white/80 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white">Evidence-Grounded Diagnosis:</strong>{" "}
                   Separates confirmed tool findings from probable causes and assumptions.
                 </span>
               </div>
               <div className="flex items-start gap-2.5">
-                <Lock className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <Lock className="h-4 w-4 text-amber-300 shrink-0 mt-0.5" />
                 <span>
                   <strong className="text-white">3-Role RBAC Isolation:</strong>{" "}
                   Scoped access for Employees, IT Support Engineers, and Administrators.
@@ -178,7 +178,7 @@ export function LoginPage({
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-slate-800 space-y-2 text-[11px] text-slate-400">
+          <div className="mt-6 pt-4 border-t border-white/10 space-y-2 text-[11px] text-white/50">
             <div>
               Simulated infrastructure adapters are explicitly labeled{" "}
               <span className="font-mono text-amber-300">[SIMULATED]</span> across
@@ -188,7 +188,7 @@ export function LoginPage({
               <button
                 type="button"
                 onClick={onBackHome}
-                className="text-blue-400 hover:text-blue-300 underline underline-offset-2 font-medium"
+                className="text-white/85 hover:text-white underline underline-offset-4 font-medium"
               >
                 ← Back to AegisOps overview
               </button>
@@ -198,24 +198,24 @@ export function LoginPage({
 
         {/* Right Auth & Dev Demo Panel */}
         <div className="lg:col-span-3 space-y-4">
-          <Card className="shadow-md border-slate-200">
+          <Card className="shadow-[0_12px_36px_-20px_rgba(17,17,17,0.16)] border-black/[0.08]">
             <CardHeader className="pb-2">
-              <CardTitle className="text-xl">Enterprise Service Portal</CardTitle>
+              <CardTitle className="text-xl font-medium tracking-[-0.02em]">Enterprise Service Portal</CardTitle>
               <CardDescription>
                 Sign in with your organization credentials or create an Employee account.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               {sessionExpiredMessage && (
-                <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-amber-600 mt-0.5" />
+                <div className="flex items-start gap-2 rounded-xl border border-[#E7D8C3] bg-[#F4ECE0] p-3 text-xs text-[#6B4211]">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-[#B7791F] mt-0.5" />
                   <span>{sessionExpiredMessage}</span>
                 </div>
               )}
 
               {coldStartHint && loading && (
-                <div className="flex items-start gap-2 rounded-md border border-blue-200 bg-blue-50 p-3 text-xs text-blue-900">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
+                <div className="flex items-start gap-2 rounded-xl border border-[#CEDAE8] bg-[#E6ECF3] p-3 text-xs text-[#1D3557]">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-[#1D3557] mt-0.5" />
                   <span>
                     Waking up cloud backend server — the first request after inactivity can take ~30–60 seconds on free-tier hosting.
                   </span>
@@ -223,8 +223,8 @@ export function LoginPage({
               )}
 
               {error && (
-                <div className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-xs text-red-800">
-                  <AlertCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                <div className="flex items-start gap-2 rounded-xl border border-[#E7CFCB] bg-[#F4E8E6] p-3 text-xs text-[#6B241D]">
+                  <AlertCircle className="h-4 w-4 shrink-0 text-[#B83227] mt-0.5" />
                   <span>{error}</span>
                 </div>
               )}
@@ -358,13 +358,13 @@ export function LoginPage({
           </Card>
 
           {/* Interactive Demo Accounts */}
-          <Card className="border-slate-200 bg-white">
+          <Card className="border-black/[0.08] bg-white">
             <CardHeader className="pb-2 pt-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="text-sm font-semibold text-slate-800">
+                <CardTitle className="text-sm font-medium text-[#111111]">
                   Interactive Demo Accounts
                 </CardTitle>
-                <Badge variant="info">Role-Based Access Demo</Badge>
+                <Badge variant="secondary">Role-Based Access Demo</Badge>
               </div>
               <CardDescription>
                 One-click sign-in to inspect Employee, IT Engineer, and Administrator RBAC scopes.
@@ -377,22 +377,22 @@ export function LoginPage({
                   type="button"
                   disabled={loading}
                   onClick={() => handleDemoSignIn(acct.email, acct.password)}
-                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 rounded-md border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-left transition-colors hover:border-blue-400 hover:bg-blue-50/50 focus:outline-none focus:ring-2 focus:ring-blue-600 disabled:opacity-50"
+                  className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 rounded-xl border border-black/[0.08] bg-[#F8F7F5] px-3.5 py-2.5 text-left transition-colors hover:border-[#111111]/40 hover:bg-[#F1F0EC] focus:outline-none focus:ring-2 focus:ring-[#111111] disabled:opacity-50"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-slate-900">
+                      <span className="text-xs font-semibold text-[#111111]">
                         {acct.label}
                       </span>
                       <Badge variant="outline" className="text-[10px] px-1.5 py-0">
                         Demo
                       </Badge>
                     </div>
-                    <div className="mt-0.5 text-[11px] text-slate-500 leading-snug">
+                    <div className="mt-0.5 text-[11px] text-[#666661] leading-snug">
                       {acct.description}
                     </div>
                   </div>
-                  <div className="font-mono text-[11px] text-slate-700 shrink-0 whitespace-nowrap">
+                  <div className="font-mono text-[11px] text-[#4A4A45] shrink-0 whitespace-nowrap">
                     {acct.email}
                   </div>
                 </button>

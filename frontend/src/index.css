@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
+    --background: 40 20% 97%;
+    --foreground: 0 0% 7%;
     --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --primary: 221 83% 47%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96%;
-    --secondary-foreground: 222 47% 11%;
-    --muted: 210 40% 96%;
-    --muted-foreground: 215 16% 47%;
-    --accent: 210 40% 94%;
-    --accent-foreground: 222 47% 11%;
-    --destructive: 0 84% 55%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214 32% 89%;
-    --input: 214 32% 89%;
-    --ring: 221 83% 47%;
-    --radius: 0.5rem;
+    --card-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 12% 94%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 40 12% 94%;
+    --muted-foreground: 40 3% 40%;
+    --accent: 40 10% 92%;
+    --accent-foreground: 0 0% 7%;
+    --destructive: 5 65% 44%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 40 8% 88%;
+    --input: 40 8% 84%;
+    --ring: 0 0% 7%;
+    --radius: 0.65rem;
   }
 
   * {
@@ -119,6 +119,69 @@
   }
 }
 
+@keyframes aegis-cursor-sweep-a {
+  0% {
+    opacity: 0;
+    transform: translate3d(-190px, -90px, 0) scale(1);
+  }
+  12% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  68% {
+    transform: translate3d(0px, 2px, 0) scale(0.84);
+  }
+  78% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+}
+
+@keyframes aegis-cursor-sweep-b {
+  0% {
+    opacity: 0;
+    transform: translate3d(-210px, -55px, 0) scale(1);
+  }
+  12% {
+    opacity: 1;
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  70% {
+    transform: translate3d(0px, 2px, 0) scale(0.84);
+  }
+  80% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+}
+
+@keyframes aegis-click-ripple {
+  0%, 62% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  68% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+  }
+}
+
 .aegis-orbit-cw {
   animation: aegis-orbit-cw var(--orbit-dur, 32s) linear infinite;
   will-change: transform;
@@ -138,6 +201,27 @@
 .aegis-orbit-paused .aegis-orbit-cw,
 .aegis-orbit-paused .aegis-orbit-ccw,
 .aegis-orbit-paused .aegis-orbit-counter-cw {
+  animation-play-state: paused !important;
+}
+
+.aegis-cursor-a {
+  animation: aegis-cursor-sweep-a 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.aegis-cursor-b {
+  animation: aegis-cursor-sweep-b 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.aegis-ripple {
+  animation: aegis-click-ripple 2.2s ease-out forwards;
+  will-change: transform, opacity;
+}
+
+.aegis-film-paused .aegis-cursor-a,
+.aegis-film-paused .aegis-cursor-b,
+.aegis-film-paused .aegis-ripple {
   animation-play-state: paused !important;
 }
 

@@ -69,7 +69,7 @@ export function SimulatedBadge({ className }: { className?: string }) {
   return (
     <Badge
       variant="outline"
-      className={`border-amber-300 bg-amber-50/90 text-amber-800 font-mono text-[10px] uppercase tracking-wide ${className ?? ""}`}
+      className={`border-[#E7D8C3] bg-[#F4ECE0] text-[#6B4211] font-mono text-[10px] uppercase tracking-wide ${className ?? ""}`}
     >
       [SIMULATED]
     </Badge>

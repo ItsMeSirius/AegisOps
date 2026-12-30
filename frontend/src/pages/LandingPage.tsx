@@ -1,18 +1,22 @@
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import {
   Activity,
   ArrowRight,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Clock,
+  Copy,
   GitBranch,
   KeyRound,
+  Linkedin,
   Lock,
+  Mail,
   Menu,
   MousePointer2,
   Pause,
+  Phone,
   Play,
-  ScanSearch,
   Search,
   Shield,
   ShieldAlert,
@@ -30,13 +34,96 @@ export interface LandingPageProps {
 type FilmChapter = 0 | 1 | 2 | 3;
 type ScenarioKey = "outage" | "auto" | "blocked";
 
-const GITHUB_URL = "https://github.com/ItsMeSirius/AegisOps";
+const GITHUB_PROFILE_URL = "https://github.com/ItsMeSirius";
+const GITHUB_REPO_URL = "https://github.com/ItsMeSirius/AegisOps";
+const LINKEDIN_URL = "https://www.linkedin.com/in/govind-a-s-431463308/";
+const CONTACT_EMAIL = "govindgokulam369@gmail.com";
+const CONTACT_PHONE = "8590950236";
+const CONTACT_NAME = "Govind A S";
 const STANDALONE_LOGIN_URL = "https://aegisops-psi.vercel.app/login";
 
-const TYPING_PROMPTS = [
-  "API gateway 502 on app-api-01",
-  "db01.prod disk usage at 92%",
-  "j.doe locked out of SSO",
+interface IncidentPreview {
+  id: string;
+  prompt: string;
+  category: string;
+  severity: "P1 · Critical" | "P2 · High" | "P3 · Medium";
+  host: string;
+  tools: string[];
+  policy: string;
+  requiresApproval: boolean;
+  summary: string;
+}
+
+const SAMPLE_INCIDENTS: IncidentPreview[] = [
+  {
+    id: "inc-502",
+    prompt: "API gateway 502 on app-api-01",
+    category: "Application Errors",
+    severity: "P1 · Critical",
+    host: "app-api-01",
+    tools: ["check_service_status", "http_health_check", "inspect_logs"],
+    policy: "Category 2 · Admin approval required (restart_service)",
+    requiresApproval: true,
+    summary:
+      "Diagnoses crashed gateway worker (exit 137), holds restart behind SHA-256 approval, then re-checks HTTP 200 before resolving.",
+  },
+  {
+    id: "inc-disk",
+    prompt: "db01.prod disk usage at 92%",
+    category: "Database & Storage",
+    severity: "P2 · High",
+    host: "db01.prod",
+    tools: ["check_disk_usage", "get_host_metrics", "inspect_logs"],
+    policy: "Category 1 / Policy-gated temp cleanup",
+    requiresApproval: false,
+    summary:
+      "Measures mount pressure and log growth, clears approved temp artifacts safely, and verifies free space recovered.",
+  },
+  {
+    id: "inc-sso",
+    prompt: "j.doe locked out of SSO",
+    category: "Account & Access",
+    severity: "P3 · Medium",
+    host: "auth01.prod",
+    tools: ["get_account_status", "check_mfa_status", "inspect_logs"],
+    policy: "Category 2 · Admin approval required (unlock / reset)",
+    requiresApproval: true,
+    summary:
+      "Checks lock state and MFA sync errors, then waits for Administrator sign-off before modifying identity access.",
+  },
+];
+
+const QUICK_SECTIONS = [
+  {
+    id: "product",
+    label: "Product overview",
+    detail: "Why enterprises choose AegisOps",
+    keywords: "product overview evidence human control speed teams",
+  },
+  {
+    id: "film",
+    label: "Interactive walkthrough",
+    detail: "Watch INC-2026-0003 resolve step by step",
+    keywords: "walkthrough video demo replay cursor approve 502",
+  },
+  {
+    id: "workflow",
+    label: "15-stage LangGraph pipeline",
+    detail: "Intake, diagnostics, human gate, verification",
+    keywords: "pipeline langgraph nodes state machine workflow verification",
+  },
+  {
+    id: "security",
+    label: "Security architecture",
+    detail: "Prompt injection guard, SHA-256 binding, RBAC",
+    keywords: "security rbac jwt sha-256 prompt injection audit shell sql",
+  },
+  {
+    id: "contact",
+    label: "Contact Govind A S",
+    detail: "Email, phone, LinkedIn, and GitHub profile",
+    keywords: "contact email phone linkedin github govind hire",
+  },
 ];
 
 const FILM_CHAPTERS: Array<{ id: FilmChapter; label: string; short: string }> = [
@@ -176,7 +263,7 @@ const ORBIT_CARDS: OrbitCardSpec[] = [
     eyebrow: "structured ai",
     value: "Gemini 3.5",
     sub: "schema verified",
-    dotColor: "bg-[#2563EB]",
+    dotColor: "bg-[#1D3557]",
   },
   {
     id: "c-disk",
@@ -271,7 +358,7 @@ const ORBIT_CARDS: OrbitCardSpec[] = [
 
 const INNER_ORBIT_NODES = [
   { angleDeg: 0, color: "bg-[#2D6A4F]" },
-  { angleDeg: 90, color: "bg-[#2563EB]" },
+  { angleDeg: 90, color: "bg-[#1D3557]" },
   { angleDeg: 180, color: "bg-[#B7791F]" },
   { angleDeg: 270, color: "bg-[#B83227]" },
 ];
@@ -331,26 +418,60 @@ function OrbitTile({ card }: { card: OrbitCardSpec }) {
   );
 }
 
+/**
+ * Animated cursor anchored directly to a walkthrough button's bottom-right corner
+ * so it sweeps across the stage with pixel-accurate alignment on every viewport.
+ */
+function WalkthroughCursor({
+  variant = "a",
+  rippleColor = "border-white/80",
+}: {
+  variant?: "a" | "b";
+  rippleColor?: string;
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className="pointer-events-none absolute right-2 bottom-0 z-20"
+    >
+      <span
+        className={`aegis-ripple absolute left-1 top-1 h-7 w-7 rounded-full border-2 ${rippleColor}`}
+      />
+      <span className={variant === "a" ? "aegis-cursor-a block" : "aegis-cursor-b block"}>
+        <MousePointer2 className="h-5 w-5 text-white drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)] fill-[#111111]" />
+      </span>
+    </span>
+  );
+}
+
 export function LandingPage({
   onNavigate,
   isAuthenticated = false,
 }: LandingPageProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Live-typing prompt state inside the top-center command pill
-  const [promptIdx, setPromptIdx] = useState(0);
-  const [typedChars, setTypedChars] = useState(0);
-  const [deleting, setDeleting] = useState(false);
+  // Interactive on-page command/search bar state (below hero title)
+  const searchBoxRef = useRef<HTMLDivElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedPreview, setSelectedPreview] = useState<IncidentPreview | null>(null);
+  const [placeholderIdx, setPlaceholderIdx] = useState(0);
+  const [placeholderChars, setPlaceholderChars] = useState(0);
+  const [placeholderDeleting, setPlaceholderDeleting] = useState(false);
 
-  // Auto-playing product film state
+  // Auto-playing product film state + cursor click beat
   const [filmChapter, setFilmChapter] = useState<FilmChapter>(0);
   const [filmPlaying, setFilmPlaying] = useState(true);
+  const [filmClicked, setFilmClicked] = useState(false);
 
-  // Hero circular orbit motion state (explicit WCAG pause/play control)
+  // Hero circular orbit motion state (explicit pause/play control)
   const [orbitPlaying, setOrbitPlaying] = useState(true);
 
   // Interactive workflow scenario toggle
   const [scenario, setScenario] = useState<ScenarioKey>("outage");
+
+  // Contact email copy feedback
+  const [emailCopied, setEmailCopied] = useState(false);
 
   const targetPath = isAuthenticated ? "/dashboard" : "/login";
   const ctaLabel = isAuthenticated ? "Dashboard" : "Launch app";
@@ -360,33 +481,68 @@ export function LandingPage({
 
   const activeScenario = useMemo(() => SCENARIOS[scenario], [scenario]);
 
-  // Typing animation for top navbar pill
+  // Typing placeholder animation inside hero command bar
   useEffect(() => {
-    const full = TYPING_PROMPTS[promptIdx];
-    const delay = deleting ? 28 : typedChars === full.length ? 2200 : 52;
+    if (searchQuery || searchOpen) return;
+    const full = SAMPLE_INCIDENTS[placeholderIdx].prompt;
+    const delay = placeholderDeleting
+      ? 26
+      : placeholderChars === full.length
+        ? 2100
+        : 48;
     const timer = window.setTimeout(() => {
-      if (!deleting && typedChars < full.length) {
-        setTypedChars((c) => c + 1);
-      } else if (!deleting && typedChars === full.length) {
-        setDeleting(true);
-      } else if (deleting && typedChars > 0) {
-        setTypedChars((c) => c - 1);
+      if (!placeholderDeleting && placeholderChars < full.length) {
+        setPlaceholderChars((c) => c + 1);
+      } else if (!placeholderDeleting && placeholderChars === full.length) {
+        setPlaceholderDeleting(true);
+      } else if (placeholderDeleting && placeholderChars > 0) {
+        setPlaceholderChars((c) => c - 1);
       } else {
-        setDeleting(false);
-        setPromptIdx((i) => (i + 1) % TYPING_PROMPTS.length);
+        setPlaceholderDeleting(false);
+        setPlaceholderIdx((i) => (i + 1) % SAMPLE_INCIDENTS.length);
       }
     }, delay);
     return () => window.clearTimeout(timer);
-  }, [promptIdx, typedChars, deleting]);
+  }, [placeholderIdx, placeholderChars, placeholderDeleting, searchQuery, searchOpen]);
 
-  // Auto-playing product film reel timer (3.8s per chapter)
+  // Close search dropdown on outside click or Escape
   useEffect(() => {
+    const onPointerDown = (e: MouseEvent) => {
+      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
+        setSearchOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  // Choreographed walkthrough timer: click feedback at 1.55s, next chapter at 4.3s
+  useEffect(() => {
+    setFilmClicked(false);
     if (!filmPlaying) return;
-    const timer = window.setInterval(() => {
+
+    const clickTimer = window.setTimeout(() => {
+      setFilmClicked(true);
+    }, 1550);
+
+    const advanceTimer = window.setTimeout(() => {
       setFilmChapter((prev) => ((prev + 1) % 4) as FilmChapter);
-    }, 3800);
-    return () => window.clearInterval(timer);
-  }, [filmPlaying]);
+    }, 4300);
+
+    return () => {
+      window.clearTimeout(clickTimer);
+      window.clearTimeout(advanceTimer);
+    };
+  }, [filmChapter, filmPlaying]);
 
   const handlePortalClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -401,18 +557,58 @@ export function LandingPage({
 
   const scrollTo = (id: string) => {
     setMobileOpen(false);
+    setSearchOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
-  const currentTypedText = TYPING_PROMPTS[promptIdx].slice(0, typedChars);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      // ignore clipboard refusal gracefully
+    }
+  };
+
+  const triggerChapterAction = (next?: FilmChapter) => {
+    setFilmClicked(true);
+    if (next !== undefined) {
+      window.setTimeout(() => {
+        setFilmChapter(next);
+        setFilmPlaying(true);
+      }, 450);
+    }
+  };
+
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const matchedIncidents = useMemo(() => {
+    if (!normalizedQuery) return SAMPLE_INCIDENTS;
+    return SAMPLE_INCIDENTS.filter((inc) =>
+      `${inc.prompt} ${inc.category} ${inc.host} ${inc.tools.join(" ")}`
+        .toLowerCase()
+        .includes(normalizedQuery)
+    );
+  }, [normalizedQuery]);
+
+  const matchedSections = useMemo(() => {
+    if (!normalizedQuery) return QUICK_SECTIONS;
+    return QUICK_SECTIONS.filter((sec) =>
+      `${sec.label} ${sec.detail} ${sec.keywords}`.toLowerCase().includes(normalizedQuery)
+    );
+  }, [normalizedQuery]);
+
+  const animatedPlaceholder = `Try "${SAMPLE_INCIDENTS[placeholderIdx].prompt.slice(
+    0,
+    placeholderChars
+  )}"`;
 
   return (
     <div className="min-h-screen bg-[#FFFFFF] text-[#111111] selection:bg-[#111111] selection:text-white overflow-x-clip">
-      {/* 1. Cosmos-style 3-Zone Sticky Top Navigation Bar */}
+      {/* 1. Minimal Sticky Top Navigation Bar (search bar moved below hero title) */}
       <header className="sticky top-0 z-40 h-16 border-b border-black/[0.05] bg-[#F8F7F5]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-full max-w-[1380px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-          {/* Left: Brand mark + quiet text links */}
-          <div className="flex items-center gap-6 shrink-0">
+          <div className="flex items-center gap-7 shrink-0">
             <a
               href="#top"
               onClick={(e) => {
@@ -430,71 +626,27 @@ export function LandingPage({
 
             <nav
               aria-label="Primary sections"
-              className="hidden lg:flex items-center gap-5 text-[13px] font-normal text-[#666661]"
+              className="hidden md:flex items-center gap-6 text-[13px] font-normal text-[#666661]"
             >
-              <button
-                type="button"
-                onClick={() => scrollTo("product")}
-                className="whitespace-nowrap hover:text-[#111111] transition-colors"
-              >
-                Product
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTo("workflow")}
-                className="whitespace-nowrap hover:text-[#111111] transition-colors"
-              >
-                Pipeline
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTo("security")}
-                className="whitespace-nowrap hover:text-[#111111] transition-colors"
-              >
-                Security
-              </button>
+              {[
+                { id: "product", label: "Product" },
+                { id: "workflow", label: "Pipeline" },
+                { id: "security", label: "Security" },
+                { id: "contact", label: "Contact" },
+              ].map((link) => (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => scrollTo(link.id)}
+                  className="whitespace-nowrap hover:text-[#111111] transition-colors"
+                >
+                  {link.label}
+                </button>
+              ))}
             </nav>
           </div>
 
-          {/* Center: Elevated Live-Typing AI Command Pill */}
-          <a
-            href={portalHref}
-            onClick={(e) => handlePortalClick(e, isAuthenticated ? "/chat" : "/login")}
-            aria-label="Open AegisOps AI Support Assistant"
-            className="hidden md:flex flex-1 max-w-[440px] h-10 items-center justify-between gap-2.5 rounded-full border border-black/[0.07] bg-white px-4 shadow-[0_8px_24px_-12px_rgba(17,17,17,0.16)] hover:shadow-[0_10px_28px_-10px_rgba(17,17,17,0.22)] transition-shadow"
-          >
-            <div className="flex items-center gap-2.5 min-w-0 text-[13px] text-[#666661]">
-              <Search className="h-3.5 w-3.5 text-[#8A8A84] shrink-0" />
-              <span className="truncate">
-                Try{" "}
-                <span className="text-[#111111]">
-                  &lsquo;{currentTypedText}&rsquo;
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="aegis-caret ml-0.5 inline-block h-3.5 w-[1.5px] bg-[#111111] align-middle"
-                />
-              </span>
-            </div>
-            <div className="flex items-center gap-2 shrink-0">
-              <ScanSearch className="h-3.5 w-3.5 text-[#8A8A84]" />
-              <span
-                aria-hidden="true"
-                className="h-4 w-4 rounded-full"
-                style={{
-                  background:
-                    "conic-gradient(from 0deg, #2D6A4F, #2B4C7E, #B7791F, #9B2C2C, #2D6A4F)",
-                  padding: "2px",
-                  display: "inline-flex",
-                }}
-              >
-                <span className="h-full w-full rounded-full bg-white block" />
-              </span>
-            </div>
-          </a>
-
-          {/* Right: Log in + solid near-black pill */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden md:flex items-center gap-3 shrink-0">
             {!isAuthenticated && (
               <a
                 href={signInHref}
@@ -513,11 +665,10 @@ export function LandingPage({
             </a>
           </div>
 
-          {/* Mobile / Tablet Menu Button */}
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#111111]"
+            className="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-full border border-black/10 bg-white text-[#111111]"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -525,13 +676,13 @@ export function LandingPage({
           </button>
         </div>
 
-        {/* Mobile / Tablet Drawer */}
         {mobileOpen && (
-          <div className="border-b border-black/[0.08] bg-[#F8F7F5] px-4 py-4 space-y-2 lg:hidden">
+          <div className="border-b border-black/[0.08] bg-[#F8F7F5] px-4 py-4 space-y-2 md:hidden">
             {[
               { id: "product", label: "Product" },
               { id: "workflow", label: "Pipeline" },
               { id: "security", label: "Security" },
+              { id: "contact", label: "Contact" },
             ].map((item) => (
               <button
                 key={item.id}
@@ -544,7 +695,7 @@ export function LandingPage({
             ))}
             <div className="grid grid-cols-2 gap-2 pt-3 border-t border-black/[0.08]">
               <a
-                href={GITHUB_URL}
+                href={GITHUB_PROFILE_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-black/10 bg-white text-xs font-medium text-[#111111]"
@@ -567,16 +718,15 @@ export function LandingPage({
       <main id="top">
         {/* 2. Cosmos-Style Warm Alabaster Centered Hero with Circular Orbital Field */}
         <section
-          className={`relative flex min-h-[calc(100svh-4rem)] max-h-[880px] flex-col justify-between bg-[#F8F7F5] pt-12 sm:pt-16 pb-0 overflow-hidden ${
+          className={`relative flex min-h-[calc(100svh-4rem)] max-h-[900px] flex-col justify-between bg-[#F8F7F5] pt-10 sm:pt-14 pb-0 overflow-hidden ${
             orbitPlaying ? "" : "aegis-orbit-paused"
           }`}
         >
-          {/* Concentric Circular Orbital Field (Cosmos-inspired perpetual rotation) */}
+          {/* Concentric Circular Orbital Field */}
           <div
             aria-hidden="true"
             className="pointer-events-none select-none absolute inset-0 overflow-hidden"
           >
-            {/* Outer subtle architectural halo ring */}
             <div
               style={{
                 width: "calc(var(--orbit-outer-r) * 2)",
@@ -585,7 +735,6 @@ export function LandingPage({
               className="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-black/[0.045]"
             />
 
-            {/* Inner counter-rotating precision ring (centered independently of rotation) */}
             <div
               style={{
                 width: "calc(var(--orbit-inner-r) * 2)",
@@ -613,7 +762,6 @@ export function LandingPage({
               </div>
             </div>
 
-            {/* Primary clockwise circular orbit (centered independently of rotation) */}
             <div
               style={{
                 width: "calc(var(--orbit-r) * 2)",
@@ -637,19 +785,19 @@ export function LandingPage({
             aria-hidden="true"
             style={{
               background:
-                "radial-gradient(ellipse 24rem 15rem at 50% 47%, rgba(248,247,245,0.92) 45%, rgba(248,247,245,0.45) 72%, transparent 100%)",
+                "radial-gradient(ellipse 25rem 16.5rem at 50% 47%, rgba(248,247,245,0.94) 48%, rgba(248,247,245,0.48) 74%, transparent 100%)",
             }}
             className="pointer-events-none absolute inset-0 z-[4]"
           />
 
-          {/* Soft bottom white mist fade (just like Cosmos) */}
+          {/* Soft bottom white mist fade */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-44 bg-gradient-to-b from-transparent via-[#F8F7F5]/80 to-[#FFFFFF]"
           />
 
-          {/* Centered Editorial Focal Lockup */}
-          <div className="relative z-10 my-auto mx-auto max-w-2xl px-4 text-center aegis-fade-up">
+          {/* Centered Editorial Focal Lockup + Interactive On-Page Search Bar */}
+          <div className="relative z-30 my-auto mx-auto w-full max-w-2xl px-4 text-center aegis-fade-up">
             <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#78756F]">
               AEGISOPS
             </div>
@@ -665,7 +813,208 @@ export function LandingPage({
               on sensitive changes, and proves recovery before closing the ticket.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
+            {/* Interactive On-Page Command / Preview Bar (stays on `/` — scrolls with hero) */}
+            <div ref={searchBoxRef} className="relative mx-auto mt-7 max-w-[490px] text-left">
+              <div className="flex h-12 items-center gap-2.5 rounded-full border border-black/[0.09] bg-white px-4 shadow-[0_14px_34px_-16px_rgba(17,17,17,0.22)] focus-within:border-[#111111]/40 focus-within:ring-4 focus-within:ring-black/[0.04] transition-all">
+                <Search className="h-4 w-4 text-[#78756F] shrink-0" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onFocus={() => setSearchOpen(true)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setSelectedPreview(null);
+                    setSearchOpen(true);
+                  }}
+                  placeholder={animatedPlaceholder}
+                  aria-label="Preview an IT incident or search AegisOps sections"
+                  className="w-full bg-transparent text-[13.5px] text-[#111111] placeholder:text-[#8A8A84] focus:outline-none"
+                />
+                {searchQuery || selectedPreview ? (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSelectedPreview(null);
+                    }}
+                    className="rounded-full p-1 text-[#78756F] hover:bg-[#F3F2EF] hover:text-[#111111]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                ) : (
+                  <span
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 rounded-full"
+                    style={{
+                      background:
+                        "conic-gradient(from 0deg, #2D6A4F, #1D3557, #B7791F, #B83227, #2D6A4F)",
+                      padding: "2px",
+                      display: "inline-flex",
+                    }}
+                  >
+                    <span className="h-full w-full rounded-full bg-white block" />
+                  </span>
+                )}
+              </div>
+
+              {searchOpen && (
+                <div className="absolute left-0 right-0 top-[calc(100%+10px)] z-50 max-h-[290px] overflow-y-auto rounded-2xl border border-black/[0.09] bg-white/95 backdrop-blur-xl p-3 shadow-[0_24px_60px_-16px_rgba(17,17,17,0.26)] space-y-2.5">
+                  {selectedPreview ? (
+                    <div className="space-y-3 p-1">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-full border border-[#E7D8C3] bg-[#F4ECE0] px-2 py-0.5 font-mono text-[10px] font-medium text-[#6B4211]">
+                          ON-PAGE PREVIEW · NO LOGIN
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedPreview(null)}
+                          className="text-[11px] font-medium text-[#666661] hover:text-[#111111]"
+                        >
+                          ← All results
+                        </button>
+                      </div>
+
+                      <div>
+                        <div className="text-sm font-medium text-[#111111]">
+                          {selectedPreview.prompt}
+                        </div>
+                        <p className="mt-1 text-xs text-[#666661] leading-relaxed">
+                          {selectedPreview.summary}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-[11px]">
+                        <div className="rounded-xl bg-[#F8F7F5] border border-black/[0.06] p-2.5">
+                          <div className="text-[#78756F]">Category / Severity</div>
+                          <div className="mt-0.5 font-medium text-[#111111]">
+                            {selectedPreview.severity}
+                          </div>
+                          <div className="text-[#666661] truncate">
+                            {selectedPreview.category}
+                          </div>
+                        </div>
+                        <div className="rounded-xl bg-[#F8F7F5] border border-black/[0.06] p-2.5">
+                          <div className="text-[#78756F]">Governance Gate</div>
+                          <div
+                            className={`mt-0.5 font-medium ${
+                              selectedPreview.requiresApproval
+                                ? "text-[#6B4211]"
+                                : "text-[#1D4031]"
+                            }`}
+                          >
+                            {selectedPreview.requiresApproval
+                              ? "Admin Approval Required"
+                              : "Auto-Permitted"}
+                          </div>
+                          <div className="text-[#666661] font-mono text-[10px] truncate">
+                            {selectedPreview.host}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {selectedPreview.tools.map((tool) => (
+                          <span
+                            key={tool}
+                            className="rounded-full bg-[#ECEBE8] px-2 py-0.5 font-mono text-[10px] text-[#292524]"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
+
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-black/[0.06]">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setFilmChapter(0);
+                            setFilmPlaying(true);
+                            scrollTo("film");
+                          }}
+                          className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[#111111] px-3.5 text-[11px] font-medium text-white hover:bg-[#292927]"
+                        >
+                          Watch walkthrough ↓
+                        </button>
+                        <a
+                          href={portalHref}
+                          onClick={(e) =>
+                            handlePortalClick(e, isAuthenticated ? "/chat" : "/login")
+                          }
+                          className="text-[11px] font-medium text-[#4A4A45] hover:text-[#111111] inline-flex items-center gap-1"
+                        >
+                          Open live AI assistant
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <div>
+                        <div className="px-2 pb-1.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#78756F]">
+                          Preview an Incident (Stays on This Page)
+                        </div>
+                        {matchedIncidents.length === 0 ? (
+                          <div className="px-2 py-2 text-xs text-[#78756F]">
+                            No sample incident matches &ldquo;{searchQuery}&rdquo;.
+                          </div>
+                        ) : (
+                          <div className="space-y-1">
+                            {matchedIncidents.map((inc) => (
+                              <button
+                                key={inc.id}
+                                type="button"
+                                onClick={() => setSelectedPreview(inc)}
+                                className="flex w-full items-center justify-between gap-3 rounded-xl px-2.5 py-2 text-left hover:bg-[#F8F7F5] transition-colors"
+                              >
+                                <div className="min-w-0">
+                                  <div className="text-[13px] font-medium text-[#111111] truncate">
+                                    {inc.prompt}
+                                  </div>
+                                  <div className="text-[11px] text-[#78756F] font-mono">
+                                    {inc.host} · {inc.category}
+                                  </div>
+                                </div>
+                                <span className="shrink-0 rounded-full border border-black/[0.08] bg-white px-2 py-0.5 text-[10px] font-medium text-[#4A4A45]">
+                                  Preview
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      {matchedSections.length > 0 && (
+                        <div className="pt-2 border-t border-black/[0.06]">
+                          <div className="px-2 pb-1.5 text-[10px] font-medium uppercase tracking-[0.1em] text-[#78756F]">
+                            Jump to Section
+                          </div>
+                          <div className="space-y-0.5">
+                            {matchedSections.map((sec) => (
+                              <button
+                                key={sec.id}
+                                type="button"
+                                onClick={() => scrollTo(sec.id)}
+                                className="flex w-full items-center justify-between gap-2 rounded-xl px-2.5 py-1.5 text-left hover:bg-[#F8F7F5] transition-colors"
+                              >
+                                <span className="text-xs font-medium text-[#111111]">
+                                  {sec.label}
+                                </span>
+                                <span className="text-[11px] text-[#78756F] truncate">
+                                  {sec.detail}
+                                </span>
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
               <a
                 href={portalHref}
                 onClick={(e) => handlePortalClick(e, targetPath)}
@@ -675,7 +1024,7 @@ export function LandingPage({
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
               <a
-                href={GITHUB_URL}
+                href={GITHUB_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/[0.09] bg-white px-5 text-[13px] font-medium text-[#111111] hover:bg-[#F3F2EF] transition-colors"
@@ -746,11 +1095,15 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* 3. Foreground Auto-Playing Cinematic Incident Film */}
+        {/* 3. Foreground Auto-Playing Cinematic Walkthrough with Choreographed Cursor */}
         <section id="film" className="bg-white pt-0 pb-20 sm:pb-28 px-4 sm:px-6">
           <div className="mx-auto max-w-4xl">
-            <div className="rounded-b-[26px] rounded-t-none bg-[#141413] text-white border-x border-b border-black/15 shadow-[0_32px_90px_-28px_rgba(17,17,17,0.45)] overflow-hidden">
-              {/* Animated Film Controls Bar */}
+            <div
+              className={`rounded-b-[26px] rounded-t-none bg-[#141413] text-white border-x border-b border-black/15 shadow-[0_32px_90px_-28px_rgba(17,17,17,0.45)] overflow-hidden ${
+                filmPlaying ? "" : "aegis-film-paused"
+              }`}
+            >
+              {/* Controls Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] px-5 sm:px-8 py-4">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {FILM_CHAPTERS.map((chap) => {
@@ -761,6 +1114,7 @@ export function LandingPage({
                         type="button"
                         onClick={() => {
                           setFilmChapter(chap.id);
+                          setFilmClicked(false);
                           setFilmPlaying(false);
                         }}
                         className={`rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
@@ -794,7 +1148,7 @@ export function LandingPage({
                 </button>
               </div>
 
-              {/* Thin Chapter Progress Bar */}
+              {/* Chapter Progress Bar */}
               <div className="grid grid-cols-4 h-[2px] bg-white/[0.06]">
                 {FILM_CHAPTERS.map((c) => (
                   <div
@@ -807,13 +1161,19 @@ export function LandingPage({
               </div>
 
               {/* Cinematic Stage Frame */}
-              <div className="relative min-h-[360px] sm:min-h-[390px] p-6 sm:p-10 flex flex-col justify-between">
+              <div className="relative min-h-[385px] sm:min-h-[410px] p-6 sm:p-10 flex flex-col justify-between overflow-hidden">
                 {filmChapter === 0 && (
                   <div key="chap-0" className="aegis-fade-up space-y-6 my-auto">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-red-400/25 bg-red-500/10 px-3 py-1 text-[11px] font-mono text-red-300">
-                      <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />
-                      INCOMING P1 ALERT
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-red-400/25 bg-red-500/10 px-3 py-1 text-[11px] font-mono text-red-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-red-400 animate-pulse" />
+                        INCOMING P1 ALERT
+                      </div>
+                      <span className="font-mono text-[11px] text-white/45">
+                        stage: ticket_intake
+                      </span>
                     </div>
+
                     <div className="space-y-2">
                       <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-white">
                         API gateway returning HTTP 502 on app-api-01
@@ -823,6 +1183,7 @@ export function LandingPage({
                         injection, assigns severity P1, and launches the 15-stage workflow.
                       </p>
                     </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
                       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3.5">
                         <div className="text-white/45 text-[10px]">TICKET</div>
@@ -837,18 +1198,52 @@ export function LandingPage({
                         <div className="mt-1 text-emerald-300">clean · isolated</div>
                       </div>
                     </div>
+
+                    <div className="flex justify-end pt-1">
+                      <div className="relative inline-block">
+                        <button
+                          type="button"
+                          onClick={() => triggerChapterAction(1)}
+                          className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-200 ${
+                            filmClicked
+                              ? "scale-[0.96] bg-emerald-400 text-[#111111] shadow-[0_0_24px_rgba(52,211,153,0.4)]"
+                              : "bg-white text-[#111111] hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                          }`}
+                        >
+                          {filmClicked ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" />
+                              Starting investigation…
+                            </>
+                          ) : (
+                            <>
+                              Start investigation
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </>
+                          )}
+                        </button>
+                        <WalkthroughCursor variant="a" rippleColor="border-emerald-300" />
+                      </div>
+                    </div>
                   </div>
                 )}
 
                 {filmChapter === 1 && (
                   <div key="chap-1" className="aegis-fade-up space-y-6 my-auto">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3 py-1 text-[11px] font-mono text-sky-300">
-                      <Activity className="h-3 w-3" />
-                      AUTONOMOUS DIAGNOSTICS
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/25 bg-sky-500/10 px-3 py-1 text-[11px] font-mono text-sky-300">
+                        <Activity className="h-3 w-3" />
+                        AUTONOMOUS DIAGNOSTICS
+                      </div>
+                      <span className="font-mono text-[11px] text-white/45">
+                        stage: root_cause_identification
+                      </span>
                     </div>
+
                     <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-white">
                       Checks telemetry before proposing any fix.
                     </h2>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                       <div className="rounded-xl border border-emerald-400/25 bg-emerald-500/[0.07] p-4 space-y-2">
                         <div className="flex items-center gap-1.5 text-emerald-300 font-medium">
@@ -872,6 +1267,33 @@ export function LandingPage({
                         </p>
                       </div>
                     </div>
+
+                    <div className="flex justify-end pt-1">
+                      <div className="relative inline-block">
+                        <button
+                          type="button"
+                          onClick={() => triggerChapterAction(2)}
+                          className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold transition-all duration-200 ${
+                            filmClicked
+                              ? "scale-[0.96] bg-emerald-400 text-[#111111] shadow-[0_0_24px_rgba(52,211,153,0.4)]"
+                              : "bg-white text-[#111111] hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                          }`}
+                        >
+                          {filmClicked ? (
+                            <>
+                              <Check className="h-3.5 w-3.5" />
+                              Plan generated
+                            </>
+                          ) : (
+                            <>
+                              Build remediation plan
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </>
+                          )}
+                        </button>
+                        <WalkthroughCursor variant="b" rippleColor="border-sky-300" />
+                      </div>
+                    </div>
                   </div>
                 )}
 
@@ -880,14 +1302,17 @@ export function LandingPage({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-[11px] font-mono text-amber-200">
                         <Lock className="h-3 w-3" />
-                        WORKFLOW PAUSED · APPROVAL REQUIRED
+                        {filmClicked
+                          ? "SIGNATURE VERIFIED · EXECUTING"
+                          : "WORKFLOW PAUSED · APPROVAL REQUIRED"}
                       </div>
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-white/60 tabular-nums">
                         <Clock className="h-3 w-3" /> 29m 14s remaining
                       </span>
                     </div>
-                    <div className="rounded-2xl border border-white/10 bg-black/40 p-5 space-y-4">
-                      <div className="flex flex-wrap items-start justify-between gap-3">
+
+                    <div className="rounded-2xl border border-white/10 bg-black/45 p-5 space-y-4">
+                      <div className="flex flex-wrap items-start justify-between gap-4">
                         <div>
                           <div className="text-sm font-medium text-white">
                             restart_service on app-api-01
@@ -896,17 +1321,24 @@ export function LandingPage({
                             SHA-256: ac0a2f10c8b0f70f66bd59b20b8edd28…
                           </div>
                         </div>
-                        <div className="relative">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#111111] shadow-[0_0_25px_rgba(255,255,255,0.28)]">
+
+                        <div className="relative inline-block">
+                          <button
+                            type="button"
+                            onClick={() => triggerChapterAction(3)}
+                            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                              filmClicked
+                                ? "scale-[0.96] bg-emerald-400 text-[#111111] shadow-[0_0_28px_rgba(52,211,153,0.5)]"
+                                : "bg-white text-[#111111] shadow-[0_0_25px_rgba(255,255,255,0.28)]"
+                            }`}
+                          >
                             <Check className="h-3.5 w-3.5" />
-                            Approve &amp; Execute
-                          </span>
-                          <MousePointer2
-                            aria-hidden="true"
-                            className="h-5 w-5 text-white drop-shadow-md absolute -bottom-3 -right-2 fill-[#111111]"
-                          />
+                            {filmClicked ? "Approved · Executing…" : "Approve & Execute"}
+                          </button>
+                          <WalkthroughCursor variant="a" rippleColor="border-emerald-300" />
                         </div>
                       </div>
+
                       <pre className="rounded-lg bg-white/[0.04] p-3 font-mono text-[11px] text-white/80 overflow-x-auto">
 {`{ "host": "app-api-01", "service": "api-gateway", "graceful": true }`}
                       </pre>
@@ -916,13 +1348,20 @@ export function LandingPage({
 
                 {filmChapter === 3 && (
                   <div key="chap-3" className="aegis-fade-up space-y-6 my-auto">
-                    <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-mono text-emerald-300">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      RECOVERY VERIFIED
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-mono text-emerald-300">
+                        <ShieldCheck className="h-3.5 w-3.5" />
+                        RECOVERY VERIFIED
+                      </div>
+                      <span className="font-mono text-[11px] text-white/45">
+                        stage: post_execution_verification
+                      </span>
                     </div>
+
                     <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-white">
                       Closed only after fresh diagnostics returned 200 OK.
                     </h2>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
                       <div className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-1 text-white/55">
                         <div className="text-[10px] uppercase tracking-wider">Before</div>
@@ -937,14 +1376,31 @@ export function LandingPage({
                         <div className="font-semibold text-white">http_status: 200</div>
                       </div>
                     </div>
-                    <p className="text-xs text-white/50">
-                      Approval nonce consumed · Replay attempts blocked with HTTP 409 ·
-                      Full trail written to audit_logs.
-                    </p>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="text-xs text-white/50">
+                        Approval nonce consumed · Replay blocked (HTTP 409) · Written to
+                        audit_logs.
+                      </p>
+                      <div className="relative inline-block">
+                        <button
+                          type="button"
+                          onClick={() => triggerChapterAction(0)}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 ${
+                            filmClicked
+                              ? "scale-[0.96] bg-emerald-400 text-[#111111] shadow-[0_0_24px_rgba(52,211,153,0.45)]"
+                              : "bg-white text-[#111111]"
+                          }`}
+                        >
+                          <CheckCircle2 className="h-3.5 w-3.5" />
+                          {filmClicked ? "Verified & Closed" : "Close ticket"}
+                        </button>
+                        <WalkthroughCursor variant="b" rippleColor="border-emerald-300" />
+                      </div>
+                    </div>
                   </div>
                 )}
 
-                {/* Subtle Bottom Frame Caption */}
                 <div className="mt-8 pt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] text-white/40 font-mono">
                   <span>aegisops.app · live incident replay</span>
                   <span>Step {filmChapter + 1} / 4</span>
@@ -954,7 +1410,7 @@ export function LandingPage({
           </div>
         </section>
 
-        {/* 4. Quiet Editorial Outcomes (For Companies & Engineering Leaders) */}
+        {/* 4. Quiet Editorial Outcomes */}
         <section
           id="product"
           className="border-t border-black/[0.06] bg-white py-20 sm:py-24 px-4 sm:px-6"
@@ -1190,10 +1646,7 @@ redact_fields(api_key)  // → "[REDACTED]"`}
                   desc: "Approve high-risk remediations, manage configurable risk policies, approval expiry windows, and user roles.",
                 },
               ].map((r) => (
-                <div
-                  key={r.role}
-                  className="border-t border-black/15 pt-5 space-y-2"
-                >
+                <div key={r.role} className="border-t border-black/15 pt-5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-base font-medium text-[#111111]">{r.role}</h3>
                     <span className="text-[11px] font-mono text-[#8A8A84]">
@@ -1226,7 +1679,7 @@ redact_fields(api_key)  // → "[REDACTED]"`}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </a>
                 <a
-                  href={GITHUB_URL}
+                  href={GITHUB_REPO_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex h-11 items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-6 text-[13px] font-medium text-[#111111] hover:bg-[#F1F0EC] transition-colors"
@@ -1238,19 +1691,141 @@ redact_fields(api_key)  // → "[REDACTED]"`}
             </div>
           </div>
         </section>
+
+        {/* 8. Contact Section */}
+        <section
+          id="contact"
+          className="border-t border-black/[0.06] bg-[#F8F7F5] py-20 sm:py-24 px-4 sm:px-6"
+        >
+          <div className="mx-auto max-w-6xl space-y-10">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+              <div className="max-w-xl space-y-3">
+                <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#78756F]">
+                  Contact
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#111111] leading-[1.12]">
+                  {CONTACT_NAME}
+                </h2>
+                <p className="text-sm text-[#666661] leading-relaxed">
+                  Reach out for software &amp; AI engineering opportunities, technical
+                  walkthroughs of AegisOps, or project collaborations.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {/* Email */}
+              <div className="rounded-2xl border border-black/[0.07] bg-white p-5 flex flex-col justify-between gap-4">
+                <div className="space-y-1.5 min-w-0">
+                  <div className="inline-flex items-center gap-2 text-xs text-[#78756F]">
+                    <Mail className="h-3.5 w-3.5" />
+                    Email
+                  </div>
+                  <a
+                    href={`mailto:${CONTACT_EMAIL}`}
+                    className="block text-sm font-medium text-[#111111] hover:underline break-all"
+                  >
+                    {CONTACT_EMAIL}
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyEmail()}
+                  className="inline-flex w-fit items-center gap-1.5 rounded-full border border-black/[0.1] bg-[#F8F7F5] px-3 py-1 text-[11px] font-medium text-[#292524] hover:bg-[#ECEBE8] transition-colors"
+                >
+                  {emailCopied ? (
+                    <>
+                      <Check className="h-3 w-3 text-[#2D6A4F]" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3 w-3" />
+                      Copy email
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {/* Phone */}
+              <a
+                href={`tel:${CONTACT_PHONE}`}
+                className="group rounded-2xl border border-black/[0.07] bg-white p-5 flex flex-col justify-between gap-4 hover:border-black/20 transition-colors"
+              >
+                <div className="space-y-1.5">
+                  <div className="inline-flex items-center gap-2 text-xs text-[#78756F]">
+                    <Phone className="h-3.5 w-3.5" />
+                    Phone
+                  </div>
+                  <div className="text-sm font-medium font-mono text-[#111111]">
+                    {CONTACT_PHONE}
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#666661] group-hover:text-[#111111]">
+                  Call directly
+                  <ArrowUpRight className="h-3 w-3" />
+                </span>
+              </a>
+
+              {/* LinkedIn */}
+              <a
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-2xl border border-black/[0.07] bg-white p-5 flex flex-col justify-between gap-4 hover:border-black/20 transition-colors"
+              >
+                <div className="space-y-1.5 min-w-0">
+                  <div className="inline-flex items-center gap-2 text-xs text-[#78756F]">
+                    <Linkedin className="h-3.5 w-3.5" />
+                    LinkedIn
+                  </div>
+                  <div className="text-sm font-medium text-[#111111] truncate">
+                    govind-a-s-431463308
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#666661] group-hover:text-[#111111]">
+                  View profile
+                  <ArrowUpRight className="h-3 w-3" />
+                </span>
+              </a>
+
+              {/* GitHub Profile */}
+              <a
+                href={GITHUB_PROFILE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="group rounded-2xl border border-black/[0.07] bg-white p-5 flex flex-col justify-between gap-4 hover:border-black/20 transition-colors"
+              >
+                <div className="space-y-1.5 min-w-0">
+                  <div className="inline-flex items-center gap-2 text-xs text-[#78756F]">
+                    <GitBranch className="h-3.5 w-3.5" />
+                    GitHub Profile
+                  </div>
+                  <div className="text-sm font-medium text-[#111111] truncate">
+                    @ItsMeSirius
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#666661] group-hover:text-[#111111]">
+                  Visit profile
+                  <ArrowUpRight className="h-3 w-3" />
+                </span>
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
 
-      {/* 8. Minimal Editorial Footer */}
+      {/* 9. Minimal Editorial Footer */}
       <footer className="border-t border-black/[0.06] bg-white py-10 px-4 sm:px-6">
         <div className="mx-auto max-w-6xl space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="inline-flex items-center gap-2.5">
+            <div className="inline-flex items-center gap-2.5 flex-wrap">
               <AegisLogo size={22} />
               <span className="text-sm font-semibold tracking-tight text-[#111111]">
                 AegisOps
               </span>
               <span className="text-xs text-[#8A8A84]">
-                Autonomous AI IT Support &amp; Incident Management
+                Built by {CONTACT_NAME}
               </span>
             </div>
 
@@ -1276,8 +1851,15 @@ redact_fields(api_key)  // → "[REDACTED]"`}
               >
                 Security
               </button>
+              <button
+                type="button"
+                onClick={() => scrollTo("contact")}
+                className="hover:text-[#111111] transition-colors"
+              >
+                Contact
+              </button>
               <a
-                href={GITHUB_URL}
+                href={GITHUB_PROFILE_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-[#111111] transition-colors"

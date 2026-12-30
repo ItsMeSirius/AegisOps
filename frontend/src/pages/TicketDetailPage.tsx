@@ -469,7 +469,7 @@ export function TicketDetailPage({
               Tickets
             </Button>
             <span className="text-slate-300">/</span>
-            <span className="font-mono text-sm font-bold text-blue-700">
+            <span className="font-mono text-sm font-semibold text-[#111111]">
               {ticket.ticket_number}
             </span>
             <StatusBadge status={ticket.status} />
@@ -599,7 +599,7 @@ export function TicketDetailPage({
             ) : (
               ticket.attachments_json.map((att, idx) => (
                 <Badge key={`${att.filename}-${idx}`} variant="outline" className="font-mono">
-                  <FileText className="h-3 w-3 text-blue-600" />
+                  <FileText className="h-3 w-3 text-[#4A4A45]" />
                   {att.filename}
                   {att.size_bytes ? ` (${Math.max(1, Math.round(att.size_bytes / 1024))} KB)` : ""}
                 </Badge>
@@ -755,7 +755,7 @@ export function TicketDetailPage({
                       </div>
                       <div className="h-2 w-full rounded-full bg-slate-100 overflow-hidden">
                         <div
-                          className="h-full rounded-full bg-blue-600 transition-all"
+                          className="h-full rounded-full bg-[#111111] transition-all"
                           style={{
                             width: `${Math.min(
                               100,
@@ -803,10 +803,10 @@ export function TicketDetailPage({
 
           {/* Follow-up Missing Information Questions */}
           {missingInfoQuestions.length > 0 && (
-            <Card className="border-blue-200 bg-blue-50/30">
+            <Card className="border-[#CEDAE8] bg-[#E6ECF3]/35">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2">
-                  <HelpCircle className="h-4 w-4 text-blue-600" />
+                <CardTitle className="text-sm flex items-center gap-2 text-[#1D3557]">
+                  <HelpCircle className="h-4 w-4 text-[#1D3557]" />
                   Follow-up Missing Information Questions
                 </CardTitle>
               </CardHeader>
@@ -973,7 +973,7 @@ export function TicketDetailPage({
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <CardTitle className="text-base flex items-center gap-2">
-                      <Play className="h-4 w-4 text-blue-600" />
+                      <Play className="h-4 w-4 text-[#111111]" />
                       Run Allowlisted Category 1 Diagnostic Tool
                     </CardTitle>
                     <CardDescription>
@@ -1189,7 +1189,7 @@ export function TicketDetailPage({
                                     <div className="text-[11px] font-semibold uppercase text-slate-500 mb-1">
                                       Findings JSON
                                     </div>
-                                    <pre className="rounded-md bg-slate-900 text-slate-100 p-3 text-xs font-mono overflow-x-auto max-h-60">
+                                    <pre className="rounded-xl bg-[#141413] text-[#F8F7F5] p-3 text-xs font-mono overflow-x-auto max-h-60">
                                       {JSON.stringify(diag.findings_json, null, 2)}
                                     </pre>
                                   </div>
@@ -1197,7 +1197,7 @@ export function TicketDetailPage({
                                     <div className="text-[11px] font-semibold uppercase text-slate-500 mb-1">
                                       Raw Output &amp; Parameters
                                     </div>
-                                    <pre className="rounded-md bg-slate-900 text-slate-100 p-3 text-xs font-mono overflow-x-auto max-h-60">
+                                    <pre className="rounded-xl bg-[#141413] text-[#F8F7F5] p-3 text-xs font-mono overflow-x-auto max-h-60">
                                       {JSON.stringify(
                                         {
                                           parameters: diag.parameters_json,
@@ -1396,7 +1396,7 @@ export function TicketDetailPage({
                             {prop.parameters_hash}
                           </code>
                         </div>
-                        <pre className="rounded bg-slate-900 text-slate-100 p-2.5 font-mono text-[11px] overflow-x-auto">
+                        <pre className="rounded-xl bg-[#141413] text-[#F8F7F5] p-3 font-mono text-[11px] overflow-x-auto">
                           {JSON.stringify(prop.parameters_json, null, 2)}
                         </pre>
                       </div>
@@ -1513,7 +1513,7 @@ export function TicketDetailPage({
                     </div>
                     <div className="rounded-md border border-slate-200 bg-slate-50 p-3">
                       <div className="text-slate-500">Current Stage</div>
-                      <div className="mt-1 font-mono font-semibold text-blue-700">
+                      <div className="mt-1 font-mono font-semibold text-[#111111]">
                         {latestWorkflow.current_node}
                       </div>
                     </div>
@@ -1623,7 +1623,7 @@ export function TicketDetailPage({
                         : "Inspect Persisted State Snapshot JSON"}
                     </Button>
                     {showSnapshotJson && (
-                      <pre className="mt-3 rounded-md bg-slate-900 text-slate-100 p-3.5 text-xs font-mono overflow-x-auto max-h-96">
+                      <pre className="mt-3 rounded-xl bg-[#141413] text-[#F8F7F5] p-3.5 text-xs font-mono overflow-x-auto max-h-96">
                         {JSON.stringify(latestWorkflow.state_snapshot_json, null, 2)}
                       </pre>
                     )}
@@ -1656,7 +1656,7 @@ export function TicketDetailPage({
                         msg.is_internal
                           ? "border-amber-200 bg-amber-50/50"
                           : msg.sender_type === "ai_agent"
-                            ? "border-blue-200 bg-blue-50/40"
+                            ? "border-[#CEDAE8] bg-[#E6ECF3]/40"
                             : "border-slate-200 bg-white"
                       )}
                     >

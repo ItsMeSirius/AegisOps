@@ -264,7 +264,7 @@ export function ApprovalsPage({
                         <button
                           type="button"
                           onClick={() => onNavigate(`/tickets/${appr.ticket_id}`)}
-                          className="inline-flex items-center gap-1 font-mono text-xs font-bold text-blue-700 hover:underline"
+                          className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#111111] hover:underline"
                         >
                           {appr.ticket_number || appr.ticket_id}
                           <ExternalLink className="h-3 w-3" />
@@ -342,7 +342,7 @@ export function ApprovalsPage({
                       <div className="font-semibold text-slate-800 pt-1">
                         Bound JSON Parameters
                       </div>
-                      <pre className="rounded bg-slate-900 text-slate-100 p-2.5 font-mono text-[11px] overflow-x-auto">
+                      <pre className="rounded-xl bg-[#141413] text-[#F8F7F5] p-3 font-mono text-[11px] overflow-x-auto">
                         {JSON.stringify(appr.parameters_json, null, 2)}
                       </pre>
                     </div>
@@ -475,7 +475,7 @@ export function ApprovalsPage({
                   SHA-256: {activeApproval.parameters_hash}
                 </div>
                 {decisionMode !== "modification_requested" && (
-                  <pre className="rounded bg-slate-900 text-slate-100 p-2.5 font-mono text-[11px] overflow-x-auto">
+                  <pre className="rounded-xl bg-[#141413] text-[#F8F7F5] p-3 font-mono text-[11px] overflow-x-auto">
                     {JSON.stringify(activeApproval.parameters_json, null, 2)}
                   </pre>
                 )}

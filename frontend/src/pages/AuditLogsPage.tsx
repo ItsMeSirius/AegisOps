@@ -254,7 +254,7 @@ export function AuditLogsPage() {
                                 </span>
                               )}
                             </div>
-                            <pre className="rounded-md bg-slate-900 text-slate-100 p-3 text-xs font-mono overflow-x-auto max-h-64">
+                            <pre className="rounded-xl bg-[#141413] text-[#F8F7F5] p-3.5 text-xs font-mono overflow-x-auto max-h-64">
                               {JSON.stringify(entry.details_json, null, 2)}
                             </pre>
                           </TableCell>

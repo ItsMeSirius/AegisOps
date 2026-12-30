@@ -154,7 +154,7 @@ export function App() {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-sm text-slate-500">
+      <div className="min-h-screen bg-[#F8F7F5] flex items-center justify-center text-sm text-[#666661]">
         Verifying enterprise session...
       </div>
     );
@@ -177,15 +177,15 @@ export function App() {
 
   const renderForbidden = () => (
     <div className="mx-auto max-w-lg py-16 text-center space-y-3">
-      <div className="text-4xl font-bold text-slate-300">403</div>
-      <h2 className="text-xl font-semibold text-slate-900">Access Restricted</h2>
-      <p className="text-sm text-slate-500">
+      <div className="text-4xl font-semibold text-black/20">403</div>
+      <h2 className="text-xl font-medium text-[#111111]">Access Restricted</h2>
+      <p className="text-sm text-[#666661]">
         Your current role (<span className="font-mono">{user.role}</span>) does not have permission to view this page.
       </p>
       <button
         type="button"
         onClick={() => navigate("/dashboard")}
-        className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="inline-flex items-center rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-white hover:bg-[#292927]"
       >
         Return to Dashboard
       </button>
@@ -194,15 +194,15 @@ export function App() {
 
   const renderNotFound = () => (
     <div className="mx-auto max-w-lg py-16 text-center space-y-3">
-      <div className="text-4xl font-bold text-slate-300">404</div>
-      <h2 className="text-xl font-semibold text-slate-900">Page Not Found</h2>
-      <p className="text-sm text-slate-500">
+      <div className="text-4xl font-semibold text-black/20">404</div>
+      <h2 className="text-xl font-medium text-[#111111]">Page Not Found</h2>
+      <p className="text-sm text-[#666661]">
         No view matches <span className="font-mono">{currentPath}</span>.
       </p>
       <button
         type="button"
         onClick={() => navigate("/dashboard")}
-        className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+        className="inline-flex items-center rounded-full bg-[#111111] px-5 py-2 text-sm font-medium text-white hover:bg-[#292927]"
       >
         Return to Dashboard
       </button>

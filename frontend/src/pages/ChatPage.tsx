@@ -173,8 +173,8 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
       </div>
 
       {/* RBAC Boundary Notice */}
-      <div className="flex items-start gap-2.5 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-3 text-xs text-blue-900">
-        <ShieldCheck className="h-4 w-4 shrink-0 text-blue-600 mt-0.5" />
+      <div className="flex items-start gap-2.5 rounded-2xl border border-[#CEDAE8] bg-[#E6ECF3]/60 px-4 py-3 text-xs text-[#1D3557]">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-[#1D3557] mt-0.5" />
         <div>
           <span className="font-semibold">
             Scoped to tickets you are authorized to view:
@@ -193,9 +193,9 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
       )}
 
       <Card className="flex flex-col h-[calc(100vh-290px)] min-h-[440px]">
-        <CardHeader className="border-b border-slate-100 py-3 px-5 flex flex-row items-center justify-between space-y-0">
-          <CardTitle className="text-sm font-semibold flex items-center gap-2">
-            <Bot className="h-4 w-4 text-blue-600" />
+        <CardHeader className="border-b border-black/[0.06] py-3 px-5 flex flex-row items-center justify-between space-y-0">
+          <CardTitle className="text-sm font-medium flex items-center gap-2">
+            <Bot className="h-4 w-4 text-[#111111]" />
             Support Conversation
           </CardTitle>
           {selectedTicketId !== "__none__" && (
@@ -215,16 +215,16 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
               }`}
             >
               {msg.role === "assistant" && (
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#ECEBE8] text-[#111111]">
                   <Bot className="h-4 w-4" />
                 </div>
               )}
 
               <div
-                className={`max-w-[85%] rounded-lg px-4 py-3 text-sm space-y-2 ${
+                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm space-y-2 ${
                   msg.role === "user"
-                    ? "bg-blue-600 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-800"
+                    ? "bg-[#111111] text-white"
+                    : "border border-black/[0.07] bg-[#F8F7F5] text-[#292524]"
                 }`}
               >
                 <div className="whitespace-pre-wrap leading-relaxed">
@@ -253,7 +253,7 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
                           onClick={() => {
                             if (matchedId) onNavigate(`/tickets/${matchedId}`);
                           }}
-                          className="inline-flex items-center gap-1 rounded border border-blue-200 bg-blue-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-blue-700 hover:bg-blue-100"
+                          className="inline-flex items-center gap-1 rounded-full border border-black/[0.12] bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#111111] hover:bg-[#ECEBE8]"
                         >
                           {num}
                           {matchedId && <ExternalLink className="h-3 w-3" />}
@@ -278,7 +278,7 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
                             type="button"
                             onClick={() => void submitPrompt(followup)}
                             disabled={sending}
-                            className="rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700 hover:border-blue-400 hover:text-blue-700 transition-colors"
+                            className="rounded-full border border-black/[0.1] bg-white px-3 py-1 text-xs text-[#4A4A45] hover:border-[#111111]/40 hover:text-[#111111] transition-colors"
                           >
                             {followup}
                           </button>
@@ -289,7 +289,7 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
 
                 <div
                   className={`text-[10px] ${
-                    msg.role === "user" ? "text-blue-100" : "text-slate-400"
+                    msg.role === "user" ? "text-white/60" : "text-[#8A8A84]"
                   }`}
                 >
                   {msg.timestamp}

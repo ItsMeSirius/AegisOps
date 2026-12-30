@@ -4,23 +4,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-blue-600 text-white shadow-sm hover:bg-blue-700",
-        destructive: "bg-red-600 text-white shadow-sm hover:bg-red-700",
+        default: "bg-[#111111] text-white shadow-sm hover:bg-[#292927]",
+        destructive: "bg-[#B83227] text-white shadow-sm hover:bg-[#9B281F]",
         outline:
-          "border border-slate-300 bg-white text-slate-800 shadow-sm hover:bg-slate-50 hover:text-slate-900",
-        secondary: "bg-slate-100 text-slate-900 hover:bg-slate-200",
-        ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
-        link: "text-blue-600 underline-offset-4 hover:underline",
-        success: "bg-emerald-600 text-white shadow-sm hover:bg-emerald-700",
+          "border border-black/[0.12] bg-white text-[#111111] shadow-sm hover:bg-[#F3F2EF]",
+        secondary: "bg-[#ECEBE8] text-[#111111] hover:bg-[#E2E0DA]",
+        ghost: "text-[#4A4A45] hover:bg-[#ECEBE8] hover:text-[#111111]",
+        link: "text-[#111111] underline-offset-4 hover:underline",
+        success: "bg-[#2D6A4F] text-white shadow-sm hover:bg-[#23543E]",
       },
       size: {
         default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-6",
+        sm: "h-8 px-3.5 text-xs",
+        lg: "h-10 px-6",
         icon: "h-9 w-9",
       },
     },

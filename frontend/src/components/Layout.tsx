@@ -133,24 +133,24 @@ export function Layout({
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-slate-900 text-slate-100">
-      <div className="flex h-14 items-center justify-between border-b border-slate-800 px-4">
+    <div className="flex h-full flex-col bg-[#111111] text-[#F8F7F5]">
+      <div className="flex h-16 items-center justify-between border-b border-white/[0.08] px-4">
         <button
           type="button"
           onClick={() => handleNavClick("/dashboard")}
           className="flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <AegisLogo size={32} inverted className="shrink-0 shadow-sm" />
+          <AegisLogo size={30} inverted className="shrink-0 shadow-sm" />
           <div>
-            <div className="text-sm font-semibold tracking-tight text-white">
-              AegisOps ITSM
+            <div className="text-sm font-semibold tracking-[-0.02em] text-white">
+              AegisOps
             </div>
-            <div className="text-[11px] text-slate-400">Enterprise AI Ops</div>
+            <div className="text-[11px] text-white/45">Enterprise AI Ops</div>
           </div>
         </button>
         <button
           type="button"
-          className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+          className="rounded-full p-1.5 text-white/55 hover:bg-white/10 hover:text-white lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-label="Close navigation menu"
         >
@@ -159,7 +159,7 @@ export function Layout({
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-        <div className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+        <div className="px-3 pb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-white/40">
           IT Service Management
         </div>
         {visibleNavItems.map((item) => {
@@ -171,10 +171,10 @@ export function Layout({
               type="button"
               onClick={() => handleNavClick(item.path)}
               className={cn(
-                "flex w-full items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                "flex w-full items-center justify-between rounded-full px-3.5 py-2 text-[13px] font-medium transition-colors",
                 active
-                  ? "bg-blue-600 text-white shadow-sm"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  ? "bg-white text-[#111111] shadow-sm"
+                  : "text-white/65 hover:bg-white/[0.08] hover:text-white"
               )}
             >
               <span className="flex items-center gap-2.5">
@@ -186,8 +186,8 @@ export function Layout({
                   className={cn(
                     "ml-2 inline-flex min-w-[20px] items-center justify-center rounded-full px-1.5 py-0.5 text-[11px] font-semibold",
                     active
-                      ? "bg-white text-blue-700"
-                      : "bg-amber-500 text-slate-950"
+                      ? "bg-[#111111] text-white"
+                      : "bg-[#B7791F] text-white"
                   )}
                 >
                   {pendingApprovalsCount}
@@ -198,12 +198,12 @@ export function Layout({
         })}
       </nav>
 
-      <div className="border-t border-slate-800 p-3 space-y-2">
-        <div className="rounded-md bg-slate-800/70 px-3 py-2.5 text-xs">
-          <div className="font-medium text-slate-100 truncate">{user.full_name}</div>
-          <div className="text-[11px] text-slate-400 truncate">{user.email}</div>
-          <div className="mt-1.5 flex items-center justify-between gap-2">
-            <span className="text-[11px] text-slate-400 truncate">
+      <div className="border-t border-white/[0.08] p-3 space-y-2">
+        <div className="rounded-xl bg-white/[0.05] border border-white/[0.06] px-3 py-2.5 text-xs">
+          <div className="font-medium text-white truncate">{user.full_name}</div>
+          <div className="text-[11px] text-white/45 truncate">{user.email}</div>
+          <div className="mt-1 flex items-center justify-between gap-2">
+            <span className="text-[11px] text-white/45 truncate">
               {user.department || "Enterprise IT"}
             </span>
           </div>
@@ -211,7 +211,7 @@ export function Layout({
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition-colors"
+          className="flex w-full items-center gap-2 rounded-full px-3.5 py-2 text-xs font-medium text-white/65 hover:bg-white/[0.08] hover:text-white transition-colors"
         >
           <LogOut className="h-4 w-4" />
           Sign Out
@@ -221,9 +221,9 @@ export function Layout({
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex">
+    <div className="min-h-screen bg-[#F8F7F5] text-[#111111] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block lg:w-64 lg:shrink-0 border-r border-slate-200">
+      <aside className="hidden lg:block lg:w-64 lg:shrink-0 border-r border-black/[0.08]">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -231,7 +231,7 @@ export function Layout({
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/60"
+            className="fixed inset-0 bg-[#111111]/60 backdrop-blur-[1px]"
             onClick={() => setMobileMenuOpen(false)}
           />
           <aside className="relative z-10 w-64 max-w-[80vw] h-full shadow-xl">
@@ -242,7 +242,7 @@ export function Layout({
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-black/[0.06] bg-[#F8F7F5]/85 backdrop-blur-xl px-4 sm:px-6">
           <div className="flex items-center gap-3 min-w-0">
             <Button
               variant="ghost"
@@ -253,7 +253,7 @@ export function Layout({
             >
               <Menu className="h-5 w-5" />
             </Button>
-            <h1 className="text-sm sm:text-base font-semibold text-slate-900 truncate">
+            <h1 className="text-sm sm:text-base font-medium tracking-[-0.015em] text-[#111111] truncate">
               {getPageTitle(currentPath)}
             </h1>
           </div>
@@ -261,7 +261,7 @@ export function Layout({
           <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             {/* System Health Indicator */}
             <div
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs text-slate-700"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-3 py-1 text-xs text-[#4A4A45] shadow-xs"
               title={
                 health
                   ? `API: ${health.status} | DB: ${health.database ?? "ok"} | Redis: ${health.redis ?? "unknown"} | Gemini: ${health.gemini_configured ? "configured" : "fallback mode"}`
@@ -274,7 +274,7 @@ export function Layout({
                   healthDotColor
                 )}
               />
-              <Activity className="h-3.5 w-3.5 text-slate-500" />
+              <Activity className="h-3.5 w-3.5 text-[#78756F]" />
               <span className="font-medium">{healthLabel}</span>
             </div>
 
@@ -283,9 +283,9 @@ export function Layout({
               <button
                 type="button"
                 onClick={() => onNavigate("/approvals")}
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#E7D8C3] bg-[#F4ECE0] px-3 py-1 text-xs font-medium text-[#6B4211] hover:bg-[#EDE1CF] transition-colors"
               >
-                <ShieldAlert className="h-3.5 w-3.5 text-amber-600" />
+                <ShieldAlert className="h-3.5 w-3.5 text-[#B7791F]" />
                 <span>
                   {pendingApprovalsCount} Pending Approval
                   {pendingApprovalsCount === 1 ? "" : "s"}

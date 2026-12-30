@@ -305,7 +305,7 @@ export function AdminPage({ user }: AdminPageProps) {
                   {host.recent_logs && host.recent_logs.length > 0 && (
                     <div className="space-y-1">
                       <div className="font-semibold text-slate-700">Recent Logs</div>
-                      <div className="rounded bg-slate-900 text-slate-200 p-2 font-mono text-[10px] space-y-0.5 max-h-24 overflow-y-auto">
+                      <div className="rounded-xl bg-[#141413] text-white/80 p-2.5 font-mono text-[10px] space-y-0.5 max-h-24 overflow-y-auto">
                         {host.recent_logs.map((line, i) => (
                           <div key={i} className="truncate" title={line}>
                             {line}
@@ -459,7 +459,7 @@ export function AdminPage({ user }: AdminPageProps) {
                           type="checkbox"
                           checked={autoRemediate}
                           onChange={(e) => setAutoRemediate(e.target.checked)}
-                          className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
+                          className="rounded border-black/20 text-[#111111] focus:ring-[#111111]"
                         />
                         <span>
                           Auto-remediate Category 1 low-risk tools (
@@ -474,7 +474,7 @@ export function AdminPage({ user }: AdminPageProps) {
                           type="checkbox"
                           checked={requireVerification}
                           onChange={(e) => setRequireVerification(e.target.checked)}
-                          className="rounded border-slate-300 text-blue-600 focus:ring-blue-600"
+                          className="rounded border-black/20 text-[#111111] focus:ring-[#111111]"
                         />
                         Require post-execution diagnostic verification
                       </label>
