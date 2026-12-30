@@ -12,7 +12,7 @@ import {
   Ticket,
   X,
 } from "lucide-react";
-import { AegisLogo } from "@/components/AegisLogo";
+import { KestrelLogo } from "@/components/KestrelLogo";
 import { RoleBadge } from "@/components/StatusBadges";
 import { Button } from "@/components/ui/button";
 import { isStaffRole } from "@/lib/constants";
@@ -140,10 +140,10 @@ export function Layout({
           onClick={() => handleNavClick("/dashboard")}
           className="flex items-center gap-2.5 text-left focus:outline-none"
         >
-          <AegisLogo size={30} inverted className="shrink-0 shadow-sm" />
+          <KestrelLogo size={30} inverted className="shrink-0 shadow-sm" />
           <div>
             <div className="text-sm font-semibold tracking-[-0.02em] text-white">
-              AegisOps
+              Kestrel Softwares
             </div>
             <div className="text-[11px] text-white/45">Enterprise AI Ops</div>
           </div>

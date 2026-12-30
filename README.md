@@ -1,4 +1,4 @@
-# AegisOps ITSM — Enterprise Autonomous AI IT Support & Incident Management System
+# Kestrel Softwares — Enterprise Autonomous AI IT Support & Incident Management System
 
 A full-stack, production-oriented **AI-Powered IT Support and Incident Management System** built on **FastAPI**, **LangGraph (15-node stateful workflow)**, **Google Gemini API (`google-genai`)**, **PostgreSQL + Alembic**, **Redis**, and **React + TypeScript + Tailwind CSS + Recharts**.
 

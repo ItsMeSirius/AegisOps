@@ -24,7 +24,7 @@ import {
   Terminal,
   X,
 } from "lucide-react";
-import { AegisLogo } from "@/components/AegisLogo";
+import { KestrelLogo } from "@/components/KestrelLogo";
 
 export interface LandingPageProps {
   onNavigate?: (path: string) => void;
@@ -35,7 +35,7 @@ type FilmChapter = 0 | 1 | 2 | 3;
 type ScenarioKey = "outage" | "auto" | "blocked";
 
 const GITHUB_PROFILE_URL = "https://github.com/ItsMeSirius";
-const GITHUB_REPO_URL = "https://github.com/ItsMeSirius/AegisOps";
+const GITHUB_REPO_URL = "https://github.com/ItsMeSirius/kestrel";
 const LINKEDIN_URL = "https://www.linkedin.com/in/govind-a-s-431463308/";
 const CONTACT_EMAIL = "govindgokulam369@gmail.com";
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`;
@@ -98,7 +98,7 @@ const QUICK_SECTIONS = [
   {
     id: "product",
     label: "Product overview",
-    detail: "Why enterprises choose AegisOps",
+    detail: "Why enterprises choose Kestrel Softwares",
     keywords: "product overview evidence human control speed teams",
   },
   {
@@ -618,11 +618,11 @@ export function LandingPage({
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
               className="inline-flex items-center gap-2 whitespace-nowrap rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
-              aria-label="AegisOps Home"
+              aria-label="Kestrel Softwares Home"
             >
-              <AegisLogo size={26} />
+              <KestrelLogo size={26} />
               <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#111111]">
-                AegisOps
+                Kestrel Softwares
               </span>
             </a>
 
@@ -801,7 +801,7 @@ export function LandingPage({
           {/* Centered Editorial Focal Lockup + Interactive On-Page Search Bar */}
           <div className="relative z-30 my-auto mx-auto w-full max-w-2xl px-4 text-center aegis-fade-up">
             <div className="text-[11px] font-medium uppercase tracking-[0.18em] text-[#78756F]">
-              AEGISOPS
+              KESTREL SOFTWARES
             </div>
 
             <h1 className="mt-4 text-[40px] sm:text-[54px] lg:text-[64px] font-medium tracking-[-0.038em] leading-[1.06] text-[#111111]">
@@ -829,7 +829,7 @@ export function LandingPage({
                     setSearchOpen(true);
                   }}
                   placeholder={animatedPlaceholder}
-                  aria-label="Preview an IT incident or search AegisOps sections"
+                  aria-label="Preview an IT incident or search Kestrel Softwares sections"
                   className="w-full bg-transparent text-[13.5px] text-[#111111] placeholder:text-[#8A8A84] focus:outline-none"
                 />
                 {searchQuery || selectedPreview ? (
@@ -1181,7 +1181,7 @@ export function LandingPage({
                         API gateway returning HTTP 502 on app-api-01
                       </h2>
                       <p className="text-sm text-white/60 max-w-xl">
-                        Submitted by an employee. AegisOps immediately screens for prompt
+                        Submitted by an employee. Kestrel Softwares immediately screens for prompt
                         injection, assigns severity P1, and launches the 15-stage workflow.
                       </p>
                     </div>
@@ -1404,7 +1404,7 @@ export function LandingPage({
                 )}
 
                 <div className="mt-8 pt-4 border-t border-white/[0.07] flex items-center justify-between text-[11px] text-white/40 font-mono">
-                  <span>aegisops.app · live incident replay</span>
+                  <span>kestrel softwares · live incident replay</span>
                   <span>Step {filmChapter + 1} / 4</span>
                 </div>
               </div>
@@ -1420,7 +1420,7 @@ export function LandingPage({
           <div className="mx-auto max-w-6xl space-y-14">
             <div className="max-w-xl space-y-3">
               <div className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#78756F]">
-                Why Teams Choose AegisOps
+                Why Teams Choose Kestrel Softwares
               </div>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#111111] leading-[1.12]">
                 Built for speed that leadership can actually sign off on.
@@ -1434,7 +1434,7 @@ export function LandingPage({
                   Investigate before acting
                 </h3>
                 <p className="text-sm text-[#666661] leading-relaxed">
-                  Unlike generic AI chatbots that guess fixes, AegisOps executes
+                  Unlike generic AI chatbots that guess fixes, Kestrel Softwares executes
                   allowlisted read-only checks and cleanly separates confirmed evidence
                   from assumptions.
                 </p>
@@ -1662,7 +1662,7 @@ redact_fields(api_key)  // → "[REDACTED]"`}
 
             <div className="rounded-[28px] bg-[#F8F7F5] border border-black/[0.07] px-6 py-14 sm:px-12 text-center space-y-5">
               <div className="mx-auto flex justify-center">
-                <AegisLogo size={40} />
+                <KestrelLogo size={40} />
               </div>
               <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#111111]">
                 See it resolve an outage live.
@@ -1710,7 +1710,7 @@ redact_fields(api_key)  // → "[REDACTED]"`}
                 </h2>
                 <p className="text-sm text-[#666661] leading-relaxed">
                   Reach out for software &amp; AI engineering opportunities, technical
-                  walkthroughs of AegisOps, or project collaborations.
+                  walkthroughs of Kestrel Softwares, or project collaborations.
                 </p>
               </div>
             </div>
@@ -1828,9 +1828,9 @@ redact_fields(api_key)  // → "[REDACTED]"`}
         <div className="mx-auto max-w-6xl space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="inline-flex items-center gap-2.5 flex-wrap">
-              <AegisLogo size={22} />
+              <KestrelLogo size={22} />
               <span className="text-sm font-semibold tracking-tight text-[#111111]">
-                AegisOps
+                Kestrel Softwares
               </span>
               <span className="text-xs text-[#8A8A84]">
                 Built by {CONTACT_NAME}

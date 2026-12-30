@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   UserPlus,
 } from "lucide-react";
-import { AegisLogo } from "@/components/AegisLogo";
+import { KestrelLogo } from "@/components/KestrelLogo";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -136,10 +136,10 @@ export function LoginPage({
         <div className="lg:col-span-2 rounded-3xl bg-[#141413] text-[#F8F7F5] p-7 flex flex-col justify-between shadow-[0_24px_60px_-28px_rgba(17,17,17,0.45)] border border-white/[0.06]">
           <div className="space-y-5">
             <div className="flex items-center gap-3">
-              <AegisLogo size={40} inverted className="shrink-0 shadow" />
+              <KestrelLogo size={40} inverted className="shrink-0 shadow" />
               <div>
                 <h1 className="text-lg font-semibold tracking-[-0.02em] text-white">
-                  AegisOps
+                  Kestrel Softwares
                 </h1>
                 <p className="text-xs text-white/55">
                   Autonomous IT Support &amp; Incident Operations
@@ -190,7 +190,7 @@ export function LoginPage({
                 onClick={onBackHome}
                 className="text-white/85 hover:text-white underline underline-offset-4 font-medium"
               >
-                ← Back to AegisOps overview
+                ← Back to Kestrel Softwares overview
               </button>
             )}
           </div>

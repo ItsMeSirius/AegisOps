@@ -155,7 +155,7 @@ def serialize_ticket_message(msg: TicketMessage) -> TicketMessageOut:
     """Serialize a ``TicketMessage`` ORM row."""
     sender = getattr(msg, "sender", None)
     if msg.sender_type == "ai_agent":
-        sender_name = "AegisOps AI Agent"
+        sender_name = "Kestrel Softwares AI Agent"
         sender_email = None
     elif msg.sender_type == "system":
         sender_name = "System"

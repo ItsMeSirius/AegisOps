@@ -51,7 +51,7 @@ export function ChatPage({ user, onNavigate }: ChatPageProps) {
       id: "welcome",
       role: "assistant",
       content:
-        "Hello! I am the AegisOps Authorized AI Support Assistant. Ask about troubleshooting steps, diagnostic findings, or status updates on tickets within your RBAC scope.",
+        "Hello! I am the Kestrel Softwares Authorized AI Support Assistant. Ask about troubleshooting steps, diagnostic findings, or status updates on tickets within your RBAC scope.",
       timestamp: new Date().toLocaleTimeString([], {
         hour: "2-digit",
         minute: "2-digit",

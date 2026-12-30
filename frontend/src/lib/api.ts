@@ -30,8 +30,8 @@ import type {
   User,
 } from "@/types/api";
 
-const TOKEN_STORAGE_KEY = "aegisops_access_token";
-const USER_STORAGE_KEY = "aegisops_user";
+const TOKEN_STORAGE_KEY = "kestrel_access_token";
+const USER_STORAGE_KEY = "kestrel_user";
 
 export const API_BASE_URL: string = (
   import.meta.env.VITE_API_URL as string | undefined

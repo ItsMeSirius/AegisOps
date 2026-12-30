@@ -1666,7 +1666,7 @@ export function TicketDetailPage({
                             {msg.sender_name ||
                               msg.sender_email ||
                               (msg.sender_type === "ai_agent"
-                                ? "AegisOps AI Agent"
+                                ? "Kestrel Softwares AI Agent"
                                 : "System")}
                           </span>
                           <Badge variant="outline" className="text-[10px]">
