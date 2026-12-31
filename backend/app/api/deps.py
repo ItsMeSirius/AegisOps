@@ -60,6 +60,27 @@ def rate_limit_dependency(request: Request) -> None:
         )
 
 
+def auth_rate_limit_dependency(request: Request) -> None:
+    """
+    Enforce a stricter per-client rate limit on credential endpoints
+    (``/login`` and ``/register``) to slow down brute-force and bot spam.
+    """
+    settings = get_settings()
+    client_ip = get_client_ip(request)
+    rate_key = f"auth:{request.url.path}:{client_ip}"
+    allowed, _remaining, reset_seconds = get_rate_limiter().check(
+        rate_key,
+        limit=settings.AUTH_RATE_LIMIT_REQUESTS_PER_MINUTE,
+        window_seconds=60,
+    )
+    if not allowed:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many authentication attempts. Please wait a moment and try again.",
+            headers={"Retry-After": str(reset_seconds)},
+        )
+
+
 def get_current_user(
     token: Annotated[str | None, Depends(oauth2_scheme)],
     db: Session = Depends(get_db),

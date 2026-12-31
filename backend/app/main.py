@@ -73,9 +73,10 @@ def _bootstrap_database_and_seed() -> None:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Configure logging, upload directory, DB schema, and idempotent defaults."""
+    """Configure logging, validate prod safety, upload directory, DB schema, and defaults."""
     configure_app_logging()
     settings = get_settings()
+    settings.validate_production_security()
     Path(settings.UPLOAD_DIR).mkdir(parents=True, exist_ok=True)
     _bootstrap_database_and_seed()
     yield
@@ -91,7 +92,10 @@ def create_app() -> FastAPI:
             "Enterprise Autonomous AI IT Support & Incident Management System "
             "powered by LangGraph, Google Gemini, Policy Governance, and RBAC."
         ),
-        debug=settings.DEBUG,
+        debug=False if settings.is_production else settings.DEBUG,
+        docs_url=None if settings.is_production else "/docs",
+        redoc_url=None if settings.is_production else "/redoc",
+        openapi_url=None if settings.is_production else "/openapi.json",
         lifespan=lifespan,
     )
 
@@ -99,8 +103,8 @@ def create_app() -> FastAPI:
         CORSMiddleware,
         allow_origins=settings.CORS_ORIGINS,
         allow_credentials=True,
-        allow_methods=["*"],
-        allow_headers=["*"],
+        allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
     )
 
     @application.middleware("http")
@@ -118,6 +122,16 @@ def create_app() -> FastAPI:
             response = await call_next(request)
             duration_ms = round((time.perf_counter() - started) * 1000.0, 2)
             response.headers["X-Request-ID"] = request_id
+            response.headers["X-Content-Type-Options"] = "nosniff"
+            response.headers["X-Frame-Options"] = "DENY"
+            response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+            response.headers["Permissions-Policy"] = (
+                "camera=(), microphone=(), geolocation=()"
+            )
+            if settings.is_production:
+                response.headers["Strict-Transport-Security"] = (
+                    "max-age=31536000; includeSubDomains"
+                )
             logger.info(
                 "http_request_completed",
                 status_code=response.status_code,

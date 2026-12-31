@@ -6,7 +6,12 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import CurrentUser, get_client_ip, rate_limit_dependency
+from app.api.deps import (
+    CurrentUser,
+    auth_rate_limit_dependency,
+    get_client_ip,
+    rate_limit_dependency,
+)
 from app.api.serializers import serialize_user
 from app.core.config import get_settings
 from app.core.security import (
@@ -28,7 +33,11 @@ router = APIRouter(
 )
 
 
-@router.post("/login", response_model=TokenResponse)
+@router.post(
+    "/login",
+    response_model=TokenResponse,
+    dependencies=[Depends(auth_rate_limit_dependency)],
+)
 def login(
     payload: LoginRequest,
     request: Request,
@@ -113,6 +122,7 @@ def login(
     "/register",
     response_model=TokenResponse,
     status_code=status.HTTP_201_CREATED,
+    dependencies=[Depends(auth_rate_limit_dependency)],
 )
 def register(
     payload: RegisterRequest,

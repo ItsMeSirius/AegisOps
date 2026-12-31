@@ -394,6 +394,7 @@ def isolated_db_env(
     monkeypatch.setenv("APP_ENV", "testing")
     monkeypatch.setenv("JWT_SECRET_KEY", "pytest-jwt-secret-key-at-least-32-bytes")
     monkeypatch.setenv("RATE_LIMIT_REQUESTS_PER_MINUTE", "1000")
+    monkeypatch.setenv("AUTH_RATE_LIMIT_REQUESTS_PER_MINUTE", "1000")
     monkeypatch.setenv("CORS_ORIGINS", '["http://localhost:5173"]')
 
     get_settings.cache_clear()

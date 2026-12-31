@@ -33,6 +33,9 @@ def _parse_str_list(value: Any) -> list[str]:
     raise ValueError(f"Cannot parse string list from {type(value).__name__}")
 
 
+INSECURE_DEFAULT_JWT_SECRET = "dev-insecure-change-in-production-secret-key-min-32b"
+
+
 class Settings(BaseSettings):
     """Typed application settings loaded from environment variables and ``.env``."""
 
@@ -60,7 +63,7 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379/0"
 
     # Authentication & JWT
-    JWT_SECRET_KEY: str = "dev-insecure-change-in-production-secret-key-min-32b"
+    JWT_SECRET_KEY: str = INSECURE_DEFAULT_JWT_SECRET
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=480, ge=1)
 
@@ -77,6 +80,7 @@ class Settings(BaseSettings):
     )
     APPROVAL_EXPIRY_MINUTES: int = Field(default=30, ge=1)
     RATE_LIMIT_REQUESTS_PER_MINUTE: int = Field(default=120, ge=1)
+    AUTH_RATE_LIMIT_REQUESTS_PER_MINUTE: int = Field(default=10, ge=1)
 
     @field_validator("APP_ENV", mode="before")
     @classmethod
@@ -127,6 +131,20 @@ class Settings(BaseSettings):
     def is_production(self) -> bool:
         """Return True when running in production mode."""
         return self.APP_ENV == "production"
+
+    def validate_production_security(self) -> None:
+        """Refuse to boot in production with debug mode or weak/default JWT secrets."""
+        if not self.is_production:
+            return
+        if self.DEBUG:
+            raise RuntimeError("DEBUG must be false when APP_ENV=production.")
+        if (
+            self.JWT_SECRET_KEY == INSECURE_DEFAULT_JWT_SECRET
+            or len(self.JWT_SECRET_KEY.strip()) < 32
+        ):
+            raise RuntimeError(
+                "JWT_SECRET_KEY must be set to a unique secret of at least 32 characters when APP_ENV=production."
+            )
 
 
 @lru_cache(maxsize=1)
