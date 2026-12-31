@@ -35,8 +35,8 @@ type FilmChapter = 0 | 1 | 2 | 3;
 type ScenarioKey = "outage" | "auto" | "blocked";
 
 const GITHUB_PROFILE_URL = "https://github.com/ItsMeSirius";
-const GITHUB_REPO_URL = "https://github.com/ItsMeSirius/kestrel";
-const LINKEDIN_URL = "https://www.linkedin.com/in/govind-a-s-431463308/";
+const GITHUB_REPO_URL = "https://github.com/ItsMeSirius/Kestrel-Softwares";
+const LINKEDIN_URL = "https://www.linkedin.com/in/govind06/";
 const CONTACT_EMAIL = "govindgokulam369@gmail.com";
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`;
 const CONTACT_PHONE = "8590950236";
