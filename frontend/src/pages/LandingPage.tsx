@@ -41,7 +41,7 @@ const CONTACT_EMAIL = "govindgokulam369@gmail.com";
 const GMAIL_COMPOSE_URL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}`;
 const CONTACT_PHONE = "8590950236";
 const CONTACT_NAME = "Govind A S";
-const STANDALONE_LOGIN_URL = "https://aegisops-psi.vercel.app/login";
+const STANDALONE_LOGIN_URL = "https://kestrel-softwares.vercel.app/login";
 
 interface IncidentPreview {
   id: string;
