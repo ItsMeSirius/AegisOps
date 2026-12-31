@@ -1,5 +1,15 @@
 # Kestrel Softwares — Enterprise Autonomous AI IT Support & Incident Management System
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-kestrel--softwares.vercel.app-111111?style=for-the-badge)](https://kestrel-softwares.vercel.app/)
+[![CI](https://github.com/ItsMeSirius/Kestrel-Softwares/actions/workflows/ci.yml/badge.svg)](https://github.com/ItsMeSirius/Kestrel-Softwares/actions/workflows/ci.yml)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-15--Node%20Workflow-111111)](https://langchain-ai.github.io/langgraph/)
+[![React 18](https://img.shields.io/badge/React-18%20%2B%20TypeScript-61DAFB?logo=react&logoColor=black)](https://react.dev/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+[![Kestrel Softwares Landing Page Preview](docs/landing-preview.png)](https://kestrel-softwares.vercel.app/)
+
 A full-stack, production-oriented **AI-Powered IT Support and Incident Management System** built on **FastAPI**, **LangGraph (15-node stateful workflow)**, **Google Gemini API (`google-genai`)**, **PostgreSQL + Alembic**, **Redis**, and **React + TypeScript + Tailwind CSS + Recharts**.
 
 > Transformed from the original local Ollama/CrewAI CLI prototype into a cloud-deployable, role-based web platform with controlled tool execution, prompt-injection safeguards, parameter-bound human approvals, and post-execution verification. *(The original CLI entrypoint in `main.py` remains preserved and backward-compatible for CLI workflows.)*
@@ -97,7 +107,7 @@ Every submitted ticket traverses an explicit stateful workflow persisted in `age
 ## Project Structure
 
 ```text
-enterprise-it-agent/
+Kestrel-Softwares/
 ├── backend/
 │   ├── alembic.ini
 │   ├── alembic/
